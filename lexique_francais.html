@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lexique Français · Édito</title>
+  <!-- Load Google Font: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+          },
+          colors: {
+            brandNavy: '#0f172a',
+            brandSlate: '#1e293b',
+            brandAmber: '#f59e0b',
+            brandAmberDark: '#d97706'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Enforce Plus Jakarta Sans uniformly across ALL elements */
+    *, *::before, *::after {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      box-sizing: border-box;
+    }
+
+    /* Flush zero-margin top spacing for clean standalone or embedded presentation */
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
+      background-color: #0b1528;
+      color: #0f172a;
+      overflow-x: hidden;
+    }
+
+    /* 3D Flashcard Flip Mechanics */
+    .perspective-container {
+      perspective: 1400px;
+    }
+
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      min-height: 410px;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .flashcard-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b1528] text-slate-900 m-0 p-0 selection:bg-amber-200 selection:text-slate-950">
+
+  <!-- TOP HEADER -->
+  <header class="bg-brandNavy text-white border-b border-slate-800 shadow-md sticky top-0 z-30 mt-0">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <!-- Brand Monogram & Title -->
+      <div class="flex items-center gap-3.5 min-w-0">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-500 text-slate-950 font-extrabold text-base tracking-tight flex items-center justify-center shadow-sm shrink-0">
+          FR
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold tracking-tight text-white truncate">
+              Lexique Français · Édito
+            </h1>
+            <span id="header-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-400 border border-slate-700">
+              35 mots
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300 truncate">
+            Cartes mémoire, quiz &amp; table complète
+          </p>
+        </div>
+      </div>
+
+      <!-- Primary Header Action Buttons -->
+      <div class="flex items-center gap-2 flex-wrap shrink-0">
+        <button
+          type="button"
+          onclick="openWordModal()"
+          class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span class="text-base leading-none">+</span>
+          <span>Ajouter un mot</span>
+        </button>
+        <button
+          type="button"
+          onclick="openNewSectionModal()"
+          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-amber-300 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <span>Nouvelle section</span>
+        </button>
+        <button
+          type="button"
+          onclick="openIoModal()"
+          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-slate-100 border border-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+        >
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Importer / Exporter</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- CASCADING SCOPE CONTROL BAR: NIVEAU -> SECTION (NO SOURCE DROPDOWN) -->
+    <div class="bg-brandSlate/95 border-t border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+          <!-- Cascading Dropdowns -->
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- 1. NIVEAU Selector -->
+            <div class="flex items-center gap-2">
+              <label for="level-select" class="text-xs font-extrabold uppercase tracking-wider text-amber-400 shrink-0">
+                NIVEAU :
+              </label>
+              <select
+                id="level-select"
+                onchange="handleLevelChange(this.value)"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              ></select>
+            </div>
+
+            <span class="hidden sm:inline text-slate-500 font-bold" aria-hidden="true">&rarr;</span>
+
+            <!-- 2. SECTION Selector (Filtered by Selected Level) -->
+            <div class="flex items-center gap-2 min-w-0 flex-1 sm:flex-initial">
+              <label for="section-select" class="text-xs font-extrabold uppercase tracking-wider text-amber-400 shrink-0">
+                SECTION :
+              </label>
+              <select
+                id="section-select"
+                onchange="handleSectionChange(this.value)"
+                class="px-3 py-1.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-xs sm:text-sm font-semibold max-w-full sm:max-w-xs md:max-w-md focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              ></select>
+            </div>
+          </div>
+
+          <!-- Active Scope Progress Pill -->
+          <div class="flex items-center gap-2 text-xs text-slate-300 shrink-0">
+            <span id="scope-summary-text" class="font-semibold text-slate-200">0 / 35 maîtrisés (0%)</span>
+            <div class="w-24 h-2 bg-slate-800 rounded-full overflow-hidden border border-slate-700">
+              <div id="scope-progress-fill" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Section Pills (Filtered by Level) + New Section Pill -->
+        <div id="section-pills-row" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 w-full bg-slate-50 mt-0 pt-4 sm:pt-6 pb-8">
+    <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+      <!-- STUDY MODE NAVIGATION TABS -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-white p-2 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="grid grid-cols-3 gap-1.5 w-full sm:w-auto" role="tablist" aria-label="Modes d'étude">
+          <button
+            type="button"
+            id="tab-flashcards"
+            onclick="switchTab('flashcards')"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-brandNavy text-white shadow-xs"
+          >
+            <span>Cartes mémoire</span>
+          </button>
+          <button
+            type="button"
+            id="tab-quiz"
+            onclick="switchTab('quiz')"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100"
+          >
+            <span>Mode Quiz</span>
+          </button>
+          <button
+            type="button"
+            id="tab-table"
+            onclick="switchTab('table')"
+            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100"
+          >
+            <span>Table Dataset</span>
+          </button>
+        </div>
+
+        <!-- Active Context Display -->
+        <div class="px-3 py-1 flex items-center justify-between sm:justify-end gap-2 text-xs text-slate-600">
+          <span class="font-semibold">Sélection :</span>
+          <span id="active-filter-badge" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-bold truncate max-w-[260px] sm:max-w-sm">
+            B1 &bull; Unité 1 — Les uns et les autres
+          </span>
+        </div>
+      </div>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: CARTES MÉMOIRE (FLIP FLASHCARDS)                            -->
+      <!-- =================================================================== -->
+      <section id="view-flashcards" class="space-y-5">
+        <!-- Flashcard Filter & Shuffle Bar -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="fc-type-filter" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+              Type grammatical :
+            </label>
+            <select
+              id="fc-type-filter"
+              onchange="handleFlashcardFilterChange()"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+            >
+              <option value="all">Tous les types</option>
+            </select>
+
+            <select
+              id="fc-status-filter"
+              onchange="handleFlashcardFilterChange()"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+            >
+              <option value="all">Toutes les cartes</option>
+              <option value="review">À revoir uniquement</option>
+              <option value="mastered">Maîtrisées uniquement</option>
+            </select>
+          </div>
+
+          <div class="flex items-center justify-between md:justify-end gap-3">
+            <span id="fc-counter" class="text-xs sm:text-sm font-extrabold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl">
+              Carte 1 / 35
+            </span>
+            <button
+              type="button"
+              onclick="shuffleFlashcards()"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+            >
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Mélanger</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Empty State when no cards match -->
+        <div id="fc-empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-4 shadow-xs">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 font-extrabold text-xl mx-auto flex items-center justify-center">
+            ?
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Aucune carte dans cette sélection</h2>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">
+            Ajoutez un nouveau mot pour ce niveau ou cette section, ou réinitialisez les filtres ci-dessus.
+          </p>
+          <div class="flex items-center justify-center gap-3 flex-wrap pt-2">
+            <button
+              type="button"
+              onclick="openWordModal()"
+              class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition cursor-pointer"
+            >
+              + Ajouter un mot ici
+            </button>
+            <button
+              type="button"
+              onclick="resetFlashcardFilters()"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition cursor-pointer"
+            >
+              Afficher toutes les cartes
+            </button>
+          </div>
+        </div>
+
+        <!-- 3D Flip Card Stage -->
+        <div id="fc-stage" class="max-w-3xl mx-auto space-y-5">
+          <div class="perspective-container">
+            <div id="flashcard-inner" class="flashcard-inner" onclick="flipCard()">
+              <!-- FRONT FACE -->
+              <div class="flashcard-face bg-white border-2 border-slate-200 shadow-lg p-6 sm:p-8">
+                <!-- Top Badges & Card Quick Actions -->
+                <div class="flex items-start justify-between gap-2 flex-wrap">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span id="fc-front-level" class="px-2.5 py-1 rounded-lg bg-brandNavy text-amber-400 text-xs font-extrabold">
+                      B1
+                    </span>
+                    <span id="fc-front-section" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold truncate max-w-[200px] sm:max-w-xs">
+                      Unité 1 — Les uns et les autres
+                    </span>
+                    <span id="fc-front-type" class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">
+                      Nom pluriel
+                    </span>
+                  </div>
+
+                  <div class="flex items-center gap-1.5" onclick="event.stopPropagation()">
+                    <button
+                      type="button"
+                      onclick="editCurrentCard()"
+                      title="Modifier ce mot"
+                      class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                      </svg>
+                    </button>
+                    <button
+                      type="button"
+                      onclick="deleteCurrentCard()"
+                      title="Supprimer ce mot"
+                      class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Center French Word & Audio Button -->
+                <div class="my-auto py-6 text-center space-y-4">
+                  <h2 id="fc-front-word" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                    les aînés / les anciens
+                  </h2>
+                  <div class="flex items-center justify-center gap-2.5" onclick="event.stopPropagation()">
+                    <button
+                      type="button"
+                      onclick="speakCurrentWord()"
+                      class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-2 shadow-xs cursor-pointer"
+                    >
+                      <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                      </svg>
+                      <span>Écouter</span>
+                    </button>
+                    <span id="fc-status-pill" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-600">
+                      À revoir
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Bottom Flip Hint -->
+                <div class="text-center text-xs font-semibold text-slate-400 pt-2 border-t border-slate-100">
+                  Cliquez sur la carte ou appuyez sur <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 font-bold">Espace</kbd> pour retourner
+                </div>
+              </div>
+
+              <!-- BACK FACE -->
+              <div class="flashcard-face flashcard-back bg-brandNavy text-white border-2 border-slate-800 shadow-xl p-6 sm:p-8">
+                <!-- Back Top Header -->
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span id="fc-back-level" class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0">
+                      B1
+                    </span>
+                    <h3 id="fc-back-word" class="text-base sm:text-lg font-extrabold text-amber-300 truncate">
+                      les aînés / les anciens
+                    </h3>
+                  </div>
+                  <span id="fc-back-type" class="text-xs font-semibold text-slate-400 shrink-0">
+                    Nom pluriel
+                  </span>
+                </div>
+
+                <!-- Back Structured Content -->
+                <div class="my-auto py-3 space-y-3.5 text-left overflow-y-auto max-h-[260px] pr-1">
+                  <div>
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 block mb-0.5">
+                      Explication courte
+                    </span>
+                    <p id="fc-back-explanation" class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
+                      Les personnes âgées ou d'une génération précédente.
+                    </p>
+                  </div>
+
+                  <div id="fc-back-note-box" class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 block mb-0.5">
+                      Bon à savoir
+                    </span>
+                    <p id="fc-back-note" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      L'aîné(e) désigne aussi le premier né d'une fratrie.
+                    </p>
+                  </div>
+
+                  <div id="fc-back-examples-box" class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">
+                        Phrases d'exemple
+                      </span>
+                      <button
+                        type="button"
+                        onclick="event.stopPropagation(); speakCurrentExamples();"
+                        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold inline-flex items-center gap-1 transition cursor-pointer"
+                      >
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                        </svg>
+                        <span>Écouter les phrases</span>
+                      </button>
+                    </div>
+                    <p id="fc-back-examples" class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                      Ce journal est destiné aux anciens...
+                    </p>
+                  </div>
+
+                  <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+                      Traduction en anglais :
+                    </span>
+                    <span id="fc-back-english" class="text-sm sm:text-base font-extrabold text-emerald-300">
+                      elders / older people
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Back Footer Hint -->
+                <div class="text-center text-xs font-semibold text-slate-400 pt-2 border-t border-slate-800">
+                  Cliquez pour revenir au recto
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flashcard Navigation & Mastery Controls -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <button
+              type="button"
+              onclick="prevCard()"
+              class="px-4 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>&larr; Précédent</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="setCardMastery(false)"
+              class="px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>À revoir</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="setCardMastery(true)"
+              class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>&#10003; Maîtrisé</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="nextCard()"
+              class="px-4 py-3 rounded-2xl bg-brandNavy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+              <span>Suivant &rarr;</span>
+            </button>
+          </div>
+
+          <p class="text-center text-xs text-slate-500">
+            Raccourcis clavier : <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-bold">&larr;</kbd> Précédent &bull;
+            <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-bold">Espace</kbd> Retourner &bull;
+            <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 font-bold">&rarr;</kbd> Suivant
+          </p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: MODE QUIZ                                                   -->
+      <!-- =================================================================== -->
+      <section id="view-quiz" class="hidden max-w-3xl mx-auto space-y-5">
+        <!-- Quiz Controls Header -->
+        <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <label for="quiz-mode-select" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Type de quiz :
+            </label>
+            <select
+              id="quiz-mode-select"
+              onchange="startNewQuiz()"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+            >
+              <option value="exp-to-word">Explication &rarr; Mot français</option>
+              <option value="word-to-en">Mot français &rarr; Traduction anglaise</option>
+              <option value="mixed">Mixte (Aléatoire)</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-extrabold">
+              Score : 0 / 0
+            </span>
+            <button
+              type="button"
+              onclick="startNewQuiz()"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Nouveau quiz
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Insufficient Words Warning -->
+        <div id="quiz-insufficient" class="hidden bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-3 shadow-xs">
+          <h2 class="text-lg font-extrabold text-slate-900">Pas assez de mots pour un quiz</h2>
+          <p class="text-sm text-slate-600 max-w-md mx-auto">
+            Il faut au moins <strong>2 mots</strong> dans la sélection active pour générer un QCM. Choisissez « Toutes les sections » ou ajoutez des mots.
+          </p>
+        </div>
+
+        <!-- Active Quiz Card -->
+        <div id="quiz-card" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-md space-y-6">
+          <div class="flex items-center justify-between gap-2">
+            <span id="quiz-progress-label" class="text-xs font-extrabold uppercase tracking-wider text-amber-600">
+              Question 1 sur 10
+            </span>
+            <span id="quiz-item-level" class="px-2.5 py-0.5 rounded-lg bg-brandNavy text-amber-400 text-xs font-extrabold">
+              B1
+            </span>
+          </div>
+
+          <div class="space-y-2">
+            <p id="quiz-prompt-subtitle" class="text-xs font-semibold text-slate-500">
+              Quel mot ou expression correspond à cette explication ?
+            </p>
+            <h2 id="quiz-question-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+              Les personnes âgées ou d'une génération précédente.
+            </h2>
+          </div>
+
+          <div id="quiz-options-grid" class="grid grid-cols-1 gap-3"></div>
+
+          <div id="quiz-feedback-bar" class="hidden rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <p id="quiz-feedback-text" class="text-sm font-bold"></p>
+            <button
+              type="button"
+              onclick="nextQuizQuestion()"
+              class="px-5 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shrink-0 cursor-pointer"
+            >
+              Question suivante &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- Quiz Completion Summary -->
+        <div id="quiz-summary" class="hidden bg-white rounded-3xl border border-slate-200 p-8 text-center space-y-5 shadow-md">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold text-2xl mx-auto flex items-center justify-center">
+            &#10003;
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-2xl font-extrabold text-slate-900">Quiz terminé !</h2>
+            <p id="quiz-final-score" class="text-base font-bold text-slate-600">
+              Vous avez obtenu 8 / 10 (80 %).
+            </p>
+          </div>
+          <div class="flex items-center justify-center gap-3 flex-wrap pt-2">
+            <button
+              type="button"
+              id="quiz-retry-missed-btn"
+              onclick="retryMissedQuiz()"
+              class="hidden px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm transition cursor-pointer"
+            >
+              Réessayer les mots manqués
+            </button>
+            <button
+              type="button"
+              onclick="startNewQuiz()"
+              class="px-5 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white font-bold text-sm transition cursor-pointer"
+            >
+              Recommencer un quiz
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: TABLE DATASET (SEARCHABLE, SORTABLE, INLINE QUICK-ADD)      -->
+      <!-- =================================================================== -->
+      <section id="view-table" class="hidden space-y-5">
+        <!-- Search & Filter Toolbar -->
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+          <div class="relative flex-1">
+            <input
+              type="text"
+              id="table-search-input"
+              oninput="renderTable()"
+              placeholder="Rechercher un mot, une explication, un exemple, une traduction anglaise..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <select
+              id="table-type-filter"
+              onchange="renderTable()"
+              class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+            >
+              <option value="all">Tous les types</option>
+            </select>
+
+            <select
+              id="table-status-filter"
+              onchange="renderTable()"
+              class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+            >
+              <option value="all">Tous les statuts</option>
+              <option value="mastered">Maîtrisé</option>
+              <option value="review">À revoir</option>
+            </select>
+
+            <span id="table-row-count" class="text-xs font-extrabold text-slate-600 bg-slate-100 px-3 py-2.5 rounded-xl">
+              35 lignes
+            </span>
+          </div>
+        </div>
+
+        <!-- Inline Quick-Add Row -->
+        <form onsubmit="handleQuickAdd(event)" class="bg-amber-50/70 border border-amber-200 rounded-2xl p-3.5 shadow-xs space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">
+              Ajout rapide dans le dataset
+            </span>
+            <span class="text-xs text-amber-800">Appuyez sur Entrée pour enregistrer</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2">
+            <select
+              id="quick-level"
+              aria-label="Niveau"
+              class="lg:col-span-1 px-2.5 py-2 rounded-xl bg-white border border-amber-200 text-xs font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+            ></select>
+            <input
+              type="text"
+              id="quick-word"
+              required
+              placeholder="Mot / Expression *"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <input
+              type="text"
+              id="quick-type"
+              placeholder="Type (ex. Nom féminin)"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <input
+              type="text"
+              id="quick-explanation"
+              placeholder="Explication courte"
+              class="lg:col-span-3 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <input
+              type="text"
+              id="quick-english"
+              placeholder="Traduction anglaise"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <button
+              type="submit"
+              class="lg:col-span-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+            >
+              + Ajouter vite
+            </button>
+          </div>
+        </form>
+
+        <!-- Main Responsive Dataset Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[1050px]">
+              <thead>
+                <tr class="bg-brandNavy text-white text-xs font-extrabold uppercase tracking-wider">
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('id')">N&deg; &#8597;</th>
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('level')">Niveau &#8597;</th>
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('word')">Mot / Expression &#8597;</th>
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('type')">Type &#8597;</th>
+                  <th class="py-3.5 px-3">Explication courte</th>
+                  <th class="py-3.5 px-3">Bon à savoir</th>
+                  <th class="py-3.5 px-3">Exemples</th>
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('english')">Anglais &#8597;</th>
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('section')">Section &#8597;</th>
+                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('mastered')">Statut &#8597;</th>
+                  <th class="py-3.5 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dataset-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: AJOUTER / MODIFIER UN MOT                                    -->
+  <!-- ===================================================================== -->
+  <div id="word-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden my-auto">
+      <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between">
+        <h2 id="word-modal-title" class="text-base sm:text-lg font-extrabold">Ajouter un mot au dataset</h2>
+        <button type="button" onclick="closeWordModal()" class="text-slate-400 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form onsubmit="saveWordModal(event)" class="p-6 space-y-4">
+        <input type="hidden" id="modal-word-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="modal-level" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              Niveau *
+            </label>
+            <input
+              type="text"
+              id="modal-level"
+              list="modal-level-list"
+              required
+              placeholder="B1"
+              oninput="updateModalSectionSuggestions()"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <datalist id="modal-level-list"></datalist>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="modal-section" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              Section / Chapitre *
+            </label>
+            <input
+              type="text"
+              id="modal-section"
+              list="modal-section-list"
+              required
+              placeholder="Ex. : Unité 1 — Les uns et les autres"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <datalist id="modal-section-list"></datalist>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-word" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              Mot ou expression *
+            </label>
+            <input
+              type="text"
+              id="modal-word"
+              required
+              placeholder="Ex. : briser la glace"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+
+          <div>
+            <label for="modal-type" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              Type grammatical *
+            </label>
+            <input
+              type="text"
+              id="modal-type"
+              list="modal-type-list"
+              required
+              placeholder="Ex. : Expression idiomatique"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <datalist id="modal-type-list">
+              <option value="Nom masculin"></option>
+              <option value="Nom féminin"></option>
+              <option value="Nom pluriel"></option>
+              <option value="Nom (familier)"></option>
+              <option value="Groupe nominal"></option>
+              <option value="Verbe"></option>
+              <option value="Verbe pronominal"></option>
+              <option value="Verbe / Verbe pronominal"></option>
+              <option value="Locution verbale"></option>
+              <option value="Adjectif"></option>
+              <option value="Expression idiomatique"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-explanation" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Explication courte (en français) *
+          </label>
+          <textarea
+            id="modal-explanation"
+            rows="2"
+            required
+            placeholder="Définition simple et claire en français..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="modal-note" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Bon à savoir (remarque grammaticale, registre, préposition...)
+          </label>
+          <textarea
+            id="modal-note"
+            rows="2"
+            placeholder="Ex. : Se construit avec la préposition de..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="modal-examples" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Phrases d'exemple
+          </label>
+          <textarea
+            id="modal-examples"
+            rows="2"
+            placeholder="Deux phrases naturelles illustrant le mot en contexte..."
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          ></textarea>
+        </div>
+
+        <div>
+          <label for="modal-english" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+            Traduction en anglais *
+          </label>
+          <input
+            type="text"
+            id="modal-english"
+            required
+            placeholder="Ex. : to break the ice"
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="closeWordModal()"
+            class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition cursor-pointer"
+          >
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: NOUVELLE SECTION & BULK PASTE/UPLOAD                         -->
+  <!-- ===================================================================== -->
+  <div id="new-section-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden my-auto">
+      <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold">Nouvelle section &amp; ajout groupé</h2>
+        <button type="button" onclick="closeNewSectionModal()" class="text-slate-400 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <form onsubmit="submitNewSection(event)" class="p-6 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="new-section-level" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              Niveau *
+            </label>
+            <input
+              type="text"
+              id="new-section-level"
+              list="new-section-level-list"
+              required
+              placeholder="B1"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold uppercase focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+            <datalist id="new-section-level-list"></datalist>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label for="new-section-name" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-1">
+              Nom de la section / unité *
+            </label>
+            <input
+              type="text"
+              id="new-section-name"
+              required
+              placeholder="Ex. : Unité 2 — Au travail"
+              class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+            />
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <label for="new-section-bulk" class="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+              Mots à ajouter en lot (optionnel — JSON ou CSV)
+            </label>
+            <label class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">
+              <span>Importer un fichier</span>
+              <input type="file" id="new-section-file" accept=".json,.csv,.txt" onchange="loadSectionBulkFile(event)" class="hidden" />
+            </label>
+          </div>
+          <textarea
+            id="new-section-bulk"
+            rows="4"
+            placeholder='Optionnel : collez un tableau JSON ou des lignes CSV (word,type,explanation,note,examples,english)'
+            class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+          ></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-slate-100">
+          <button
+            type="button"
+            onclick="closeNewSectionModal()"
+            class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer"
+          >
+            Annuler
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition cursor-pointer"
+          >
+            Créer et sélectionner
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: IMPORTER / EXPORTER                                          -->
+  <!-- ===================================================================== -->
+  <div id="io-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden my-auto">
+      <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between">
+        <h2 class="text-base sm:text-lg font-extrabold">Importer / Exporter le dataset</h2>
+        <button type="button" onclick="closeIoModal()" class="text-slate-400 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- Export Buttons -->
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Exporter les données</h3>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onclick="exportJSON()"
+              class="px-4 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Télécharger JSON complet
+            </button>
+            <button
+              type="button"
+              onclick="exportCSV()"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+            >
+              Télécharger CSV (Excel / Sheets)
+            </button>
+          </div>
+        </div>
+
+        <!-- Import Section -->
+        <form onsubmit="handleImportSubmit(event)" class="space-y-3 pt-3 border-t border-slate-100">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+              Importer de nouveaux mots (JSON ou CSV)
+            </h3>
+            <label class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold cursor-pointer transition">
+              <span>Choisir un fichier (.json / .csv)</span>
+              <input type="file" id="io-file-input" accept=".json,.csv,.txt" onchange="loadImportFile(event)" class="hidden" />
+            </label>
+          </div>
+
+          <p class="text-xs text-slate-500 leading-relaxed">
+            Colonnes reconnues : <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">level, section, word, type, explanation, note, examples, english</code>. Si <code class="bg-slate-100 px-1.5 py-0.5 rounded font-semibold">level</code> est absent, le niveau actif (ou <strong>B1</strong>) est appliqué par défaut.
+          </p>
+
+          <textarea
+            id="io-import-text"
+            rows="6"
+            placeholder='[{"level":"B2","section":"Unité 1","word":"le déclic","type":"Nom masculin","explanation":"Un changement soudain de prise de conscience.","note":"","examples":"Il a eu un déclic en lisant ce livre.","english":"turning point / click"}]'
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+          ></textarea>
+
+          <div class="flex items-center justify-between gap-3 flex-wrap pt-2 border-t border-slate-100">
+            <button
+              type="button"
+              onclick="resetDefaultDataset()"
+              class="text-xs font-bold text-rose-600 hover:text-rose-700 underline cursor-pointer"
+            >
+              Réinitialiser le dataset par défaut (35 mots)
+            </button>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                onclick="closeIoModal()"
+                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Fermer
+              </button>
+              <button
+                type="submit"
+                class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+              >
+                Importer dans le dataset
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-brandNavy text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+    <span id="toast-message">Action effectuée.</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS & PRE-POPULATED DATASET (35 ÉDITO B1 — UNITÉ 1 ITEMS)
+    // =========================================================================
+    const STANDARD_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
+    const DEFAULT_LEVEL = 'B1';
+    const DEFAULT_SECTION = 'Unité 1 — Les uns et les autres';
+    const DEFAULT_SOURCE = 'Édito B1';
+
+    const STORAGE_KEY_ITEMS = 'edito_lexique_francais_items_v1';
+    const STORAGE_KEY_SECTIONS = 'edito_lexique_francais_sections_v1';
+
+    const SEED_ITEMS = [
+      {
+        id: 1,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'les aînés / les anciens',
+        type: 'Nom pluriel',
+        explanation: "Les personnes âgées ou d'une génération précédente.",
+        note: "L'aîné(e) désigne aussi le premier né d'une fratrie.",
+        examples: "Ce journal est destiné aux anciens qui n'utilisent pas toujours Internet. Il est important d'écouter les aînés et de respecter leur expérience.",
+        english: 'elders / older people',
+        mastered: false
+      },
+      {
+        id: 2,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'la fratrie',
+        type: 'Nom féminin',
+        explanation: "L'ensemble des frères et sœurs d'une même famille.",
+        note: 'Mot collectif pratique pour parler des frères et sœurs ensemble.',
+        examples: 'Nous sommes quatre dans ma fratrie : deux garçons et deux filles. Notre fratrie est très soudée malgré la distance.',
+        english: 'siblings',
+        mastered: false
+      },
+      {
+        id: 3,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'le gendre',
+        type: 'Nom masculin',
+        explanation: 'Le mari de sa fille.',
+        note: 'Correspond à la belle-fille (la femme de son fils).',
+        examples: "Mon gendre s'entend très bien avec toute la famille. Il est venu dîner chez nous dimanche dernier avec ma fille.",
+        english: 'son-in-law',
+        mastered: false
+      },
+      {
+        id: 4,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'la belle-famille',
+        type: 'Nom féminin',
+        explanation: 'La famille de son conjoint ou de sa conjointe.',
+        note: 'Inclut notamment le beau-père et la belle-mère.',
+        examples: "Nous passons souvent les vacances d'été dans ma belle-famille. Tout le monde s'entend bien et l'ambiance est chaleureuse.",
+        english: 'in-laws',
+        mastered: false
+      },
+      {
+        id: 5,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'une famille nombreuse',
+        type: 'Groupe nominal',
+        explanation: "Une famille qui compte beaucoup d'enfants.",
+        note: 'Nombreux / nombreuse indique une grande quantité.',
+        examples: "Ils rêvent d'avoir une famille nombreuse avec trois ou quatre enfants. Dans une famille nombreuse, il y a toujours de l'animation à la maison.",
+        english: 'large family (with many children)',
+        mastered: false
+      },
+      {
+        id: 6,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'la tribu',
+        type: 'Nom féminin',
+        explanation: 'Une famille grande et animée, ou un groupe très proche.',
+        note: "S'emploie de façon imagée pour parler d'une famille ou d'un groupe uni.",
+        examples: "Toute la tribu se retrouve chaque dimanche pour déjeuner ensemble. C'est une vraie tribu, toujours prête à faire la fête.",
+        english: 'tribe / big close-knit family',
+        mastered: false
+      },
+      {
+        id: 7,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'se fiancer',
+        type: 'Verbe pronominal',
+        explanation: 'Décider officiellement de se marier.',
+        note: 'Précède souvent le mariage (se marier).',
+        examples: "Léa et Marc se sont fiancés cet hiver. Ils prévoient de se marier l'année prochaine.",
+        english: 'to get engaged',
+        mastered: false
+      },
+      {
+        id: 8,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'être enceinte',
+        type: 'Locution verbale',
+        explanation: 'Attendre un bébé avant la naissance.',
+        note: 'On dit aussi tomber enceinte au début de la grossesse.',
+        examples: 'Ma sœur est enceinte de six mois. Elle prépare déjà la chambre du bébé avec son compagnon.',
+        english: 'to be pregnant',
+        mastered: false
+      },
+      {
+        id: 9,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: "l'âme sœur (f.)",
+        type: 'Groupe nominal',
+        explanation: 'La personne qui nous correspond parfaitement en amour.',
+        note: 'Toujours féminin (une âme sœur), même pour un homme.',
+        examples: 'Elle pense avoir enfin trouvé son âme sœur. Ils partagent les mêmes valeurs et les mêmes envies.',
+        english: 'soulmate',
+        mastered: false
+      },
+      {
+        id: 10,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: "s'amouracher",
+        type: 'Verbe pronominal',
+        explanation: 'Tomber amoureux, souvent de façon soudaine ou passionnée.',
+        note: "Apparaît dans le chapitre à propos des histoires d'amour et de téléréalité.",
+        examples: "Il s'est amouraché d'une nouvelle collègue dès la première semaine. On verra si ce sentiment dure dans le temps.",
+        english: 'to fall infatuated / become smitten',
+        mastered: false
+      },
+      {
+        id: 11,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'fleur bleue',
+        type: 'Expression idiomatique',
+        explanation: "Se dit d'une personne très romantique ou sentimentale.",
+        note: "S'utilise avec le verbe être et reste invariable.",
+        examples: "Mon frère est très fleur bleue. Il adore les films d'amour et croit au coup de foudre.",
+        english: 'sentimental / hopeless romantic',
+        mastered: false
+      },
+      {
+        id: 12,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'attachant(e)',
+        type: 'Adjectif',
+        explanation: "Qui inspire de la sympathie et de l'affection.",
+        note: "S'accorde en genre et en nombre avec le nom.",
+        examples: "Ce petit garçon est vraiment attachant. Les spectateurs s'attachent vite à lui.",
+        english: 'endearing / likable',
+        mastered: false
+      },
+      {
+        id: 13,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'ravi(e)',
+        type: 'Adjectif',
+        explanation: 'Très content, enchanté par une situation ou une nouvelle.',
+        note: "Souvent suivi de de devant un nom ou un verbe à l'infinitif.",
+        examples: 'Mes amis étaient ravis de venir passer le week-end ici. Nous avons passé un excellent moment ensemble.',
+        english: 'delighted / thrilled',
+        mastered: false
+      },
+      {
+        id: 14,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'débattre',
+        type: 'Verbe',
+        explanation: "Discuter d'un sujet ou d'une question en échangeant des arguments.",
+        note: 'Fréquent dans les discussions en groupe ou sur des sujets de société.',
+        examples: "Nous avons débattu de ce sujet pendant plus d'une heure. Chacun a pu donner son point de vue calmement.",
+        english: 'to debate / discuss',
+        mastered: false
+      },
+      {
+        id: 15,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'remonter le moral',
+        type: 'Locution verbale',
+        explanation: "Redonner de la joie ou de l'énergie à quelqu'un qui va mal.",
+        note: 'Très utile quand un ami traverse un moment difficile.',
+        examples: "Il n'avait pas le moral après son examen. Je l'ai invité à dîner pour lui remonter le moral.",
+        english: "to cheer up / lift someone's spirits",
+        mastered: false
+      },
+      {
+        id: 16,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'se remettre',
+        type: 'Verbe pronominal',
+        explanation: 'Récupérer après une fatigue, une maladie ou une épreuve.',
+        note: 'Souvent suivi de la préposition de.',
+        examples: "Elle a mis plusieurs semaines à se remettre de cette séparation. Maintenant, elle regarde l'avenir avec optimisme.",
+        english: 'to recover / get over',
+        mastered: false
+      },
+      {
+        id: 17,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: '(se) trahir',
+        type: 'Verbe / Verbe pronominal',
+        explanation: "Manquer à sa parole ou laisser voir involontairement ce que l'on ressent.",
+        note: 'Se trahir peut signifier révéler ses vrais sentiments sans le vouloir.',
+        examples: "Il essayait de garder son calme, mais son sourire l'a trahi. Tout le monde a compris qu'il était content.",
+        english: 'to betray / give away',
+        mastered: false
+      },
+      {
+        id: 18,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'jaloux, jalouse',
+        type: 'Adjectif',
+        explanation: "Qui ressent de l'envie ou de la jalousie face à quelqu'un d'autre.",
+        note: "S'accorde au féminin (jalouse) et au pluriel (jaloux / jalouses).",
+        examples: "Le grand frère est un peu jaloux depuis l'arrivée du bébé. Les parents prennent le temps de le rassurer.",
+        english: 'jealous',
+        mastered: false
+      },
+      {
+        id: 19,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: "l'entourage (m.)",
+        type: 'Nom masculin',
+        explanation: 'Les proches, la famille et les amis qui entourent une personne.',
+        note: "Pratique pour parler de son cercle social ou d'un déménagement.",
+        examples: "Quand j'ai déménagé, j'ai prévenu tout mon entourage. Mon entourage m'a beaucoup aidé à m'installer.",
+        english: 'circle / entourage / close ones',
+        mastered: false
+      },
+      {
+        id: 20,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'le/la pote',
+        type: 'Nom (familier)',
+        explanation: 'Un ami proche ou un copain du quotidien.',
+        note: "S'emploie surtout à l'oral ou dans un contexte amical et informel.",
+        examples: "J'ai retrouvé une super bande de potes dans ma nouvelle ville. On sort souvent ensemble le week-end.",
+        english: 'mate / buddy / pal',
+        mastered: false
+      },
+      {
+        id: 21,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'briser la glace',
+        type: 'Expression idiomatique',
+        explanation: 'Créer un premier contact facile pour dépasser la gêne du début.',
+        note: 'Souvent employé quand on ne connaît pas encore les gens.',
+        examples: "Promener mon chien m'a beaucoup aidé à briser la glace. Les voisins viennent facilement me parler dans le parc.",
+        english: 'to break the ice',
+        mastered: false
+      },
+      {
+        id: 22,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'épauler',
+        type: 'Verbe',
+        explanation: "Soutenir et aider quelqu'un dans une démarche ou un moment difficile.",
+        note: 'Évoque le soutien concret et moral entre amis ou proches ; formé sur épaule.',
+        examples: "Quand j'ai eu des soucis au travail, mes amis m'ont bien épaulé. On se téléphone aussi pour être épaulées dans les moments difficiles.",
+        english: 'to support / back up',
+        mastered: false
+      },
+      {
+        id: 23,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'tendre la main',
+        type: 'Expression idiomatique',
+        explanation: "Proposer son aide à quelqu'un qui en a besoin.",
+        note: "Souvent associé aux gestes d'accueil et de solidarité.",
+        examples: "Quand un nouvel élève arrive, il faut lui tendre la main. Cela l'aide à s'intégrer plus facilement dans le groupe.",
+        english: 'to lend a helping hand',
+        mastered: false
+      },
+      {
+        id: 24,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'se moquer de',
+        type: 'Locution verbale',
+        explanation: "Plaisanter aux dépens de quelqu'un ou de quelque chose.",
+        note: 'Se construit avec la préposition de.',
+        examples: 'Dans un groupe, il vaut mieux éviter de se moquer des autres. Le respect permet de garder une bonne ambiance.',
+        english: 'to make fun of / tease',
+        mastered: false
+      },
+      {
+        id: 25,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'être mis(e) de côté',
+        type: 'Locution verbale',
+        explanation: "Ne pas être inclus ou être laissé à l'écart d'un groupe.",
+        note: "S'oppose à être intégré(e) dans un groupe.",
+        examples: "Un enfant timide peut parfois se sentir mis de côté à la récréation. Il est important de l'inviter à jouer avec les autres.",
+        english: 'to be left out / sidelined',
+        mastered: false
+      },
+      {
+        id: 26,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'réconcilier',
+        type: 'Verbe',
+        explanation: "Ramener la paix, l'entente ou le lien entre des personnes.",
+        note: "Le préfixe ré- marque souvent l'idée de refaire, rapprocher ou rétablir un lien.",
+        examples: 'Ce journal aide à réconcilier les générations. Les grands-parents et les petits-enfants partagent ainsi plus de moments.',
+        english: 'to reconcile / bring together',
+        mastered: false
+      },
+      {
+        id: 27,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'la cagnotte',
+        type: 'Nom féminin',
+        explanation: "Une somme d'argent mise en commun par plusieurs personnes.",
+        note: 'Souvent utilisée pour un cadeau, un projet ou un abonnement partagé.',
+        examples: "Nous avons créé une cagnotte en ligne pour payer l'abonnement. Chacun participe selon son budget.",
+        english: 'kitty / pooled fund / crowdfunding pot',
+        mastered: false
+      },
+      {
+        id: 28,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'déménager',
+        type: 'Verbe',
+        explanation: 'Changer de logement ou de lieu de vie.',
+        note: "Le préfixe dé- indique ici le fait de quitter un endroit pour un autre.",
+        examples: "Il y a deux ans, j'ai déménagé à Toulouse. Au début, je ne connaissais personne dans la ville.",
+        english: 'to move (house) / relocate',
+        mastered: false
+      },
+      {
+        id: 29,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'le bénévolat',
+        type: 'Nom masculin',
+        explanation: "Le fait de donner de son temps libre gratuitement pour aider ou participer à une activité.",
+        note: 'Lié au mot bénévole (qui agit volontairement sans être payé).',
+        examples: "Tu peux faire du bénévolat dans une association locale. C'est une bonne façon de rencontrer des gens et de limiter ses dépenses.",
+        english: 'volunteering',
+        mastered: false
+      },
+      {
+        id: 30,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'complémentaire',
+        type: 'Adjectif',
+        explanation: "Qui complète l'autre, qui s'ajoute utilement pour former un ensemble équilibré.",
+        note: 'Contient la racine complément (ce qui complète).',
+        examples: 'Sophie et Élisabeth sont très complémentaires. Elles se comprennent bien et se soutiennent mutuellement.',
+        english: 'complementary',
+        mastered: false
+      },
+      {
+        id: 31,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'repenser',
+        type: 'Verbe',
+        explanation: 'Penser à nouveau à quelque chose ou réfléchir après coup.',
+        note: 'Formé avec le préfixe re- (de nouveau) + penser.',
+        examples: "Le soir, Adrien aimait repenser à ce qu'ils s'étaient dit. Cela lui permettait de se souvenir de leurs discussions.",
+        english: 'to think back on / reconsider',
+        mastered: false
+      },
+      {
+        id: 32,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'pouffer',
+        type: 'Verbe',
+        explanation: 'Laisser échapper un rire étouffé ou brusque, souvent par amusement.',
+        note: "Dans le texte, on trouve l'expression pouffer bêtement.",
+        examples: "Ils s'enregistraient et se réécoutaient en pouffant bêtement. Ils trouvaient leurs voix très drôles.",
+        english: 'to snicker / burst out laughing',
+        mastered: false
+      },
+      {
+        id: 33,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'accoucher',
+        type: 'Verbe',
+        explanation: 'Mettre un enfant au monde.',
+        note: 'Apparaît dans la rubrique vocabulaire sur la parentalité (aider les femmes à accoucher).',
+        examples: "La sage-femme accompagne la mère quand elle va accoucher. C'est un moment important de la vie familiale.",
+        english: 'to give birth',
+        mastered: false
+      },
+      {
+        id: 34,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: 'la sage-femme',
+        type: 'Nom féminin',
+        explanation: "Une professionnelle de santé qui suit la grossesse et aide à l'accouchement.",
+        note: 'Mot composé de sage et femme ; reste la sage-femme même pour un homme.',
+        examples: 'La sage-femme a répondu à toutes nos questions avant la naissance. Elle nous a rassurés tout au long du suivi.',
+        english: 'midwife',
+        mastered: false
+      },
+      {
+        id: 35,
+        level: 'B1',
+        section: 'Unité 1 — Les uns et les autres',
+        source: 'Édito B1',
+        word: "l'isolement (m.)",
+        type: 'Nom masculin',
+        explanation: "Le fait d'être isolé(e), séparé(e) des autres ou sans lien social.",
+        note: "Lié à l'adjectif isolé(e) et au verbe isoler.",
+        examples: "Le projet du banc de l'amitié veut lutter contre l'isolement à l'école. Il aide les enfants à créer du lien avec les autres.",
+        english: 'isolation',
+        mastered: false
+      }
+    ];
+
+    // =========================================================================
+    // 2. SAFE STORAGE & LEGACY MIGRATION
+    // =========================================================================
+    const memoryFallback = {};
+
+    function readStorage(key) {
+      try {
+        if (window.localStorage) {
+          return window.localStorage.getItem(key);
+        }
+      } catch (_err) {
+        // Fallback when localStorage is blocked or unavailable
+      }
+      return Object.prototype.hasOwnProperty.call(memoryFallback, key) ? memoryFallback[key] : null;
+    }
+
+    function writeStorage(key, value) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, value);
+          return;
+        }
+      } catch (_err) {
+        // Fallback when localStorage is blocked or unavailable
+      }
+      memoryFallback[key] = value;
+    }
+
+    function normalizeItem(raw, fallbackId) {
+      const parsedId = Number(raw.id);
+      const cleanLevel = String(raw.level || raw.niveau || DEFAULT_LEVEL).trim().toUpperCase() || DEFAULT_LEVEL;
+      return {
+        id: Number.isFinite(parsedId) && parsedId > 0 ? parsedId : fallbackId,
+        level: cleanLevel,
+        section: String(raw.section || DEFAULT_SECTION).trim() || DEFAULT_SECTION,
+        source: String(raw.source || DEFAULT_SOURCE).trim() || DEFAULT_SOURCE,
+        word: String(raw.word || raw.term || '').trim(),
+        type: String(raw.type || 'Expression').trim() || 'Expression',
+        explanation: String(raw.explanation || '').trim(),
+        note: String(raw.note || '').trim(),
+        examples: String(raw.examples || raw.usage || '').trim(),
+        english: String(raw.english || '').trim(),
+        mastered: Boolean(raw.mastered)
+      };
+    }
+
+    function cloneSeedItems() {
+      return SEED_ITEMS.map((item) => ({ ...item }));
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE
+    // =========================================================================
+    let items = [];
+    let customSections = []; // Array of { level: 'B1', section: 'Unité 2' }
+    let selectedLevel = DEFAULT_LEVEL;
+    let selectedSection = DEFAULT_SECTION;
+    let activeTab = 'flashcards';
+
+    // Flashcard state
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    // Quiz state
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+    let quizMissedItems = [];
+
+    // Table sort state
+    let tableSortField = 'id';
+    let tableSortAsc = true;
+
+    function initData() {
+      const savedItemsRaw = readStorage(STORAGE_KEY_ITEMS);
+      const savedSectionsRaw = readStorage(STORAGE_KEY_SECTIONS);
+
+      if (savedItemsRaw) {
+        try {
+          const parsed = JSON.parse(savedItemsRaw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            items = parsed.map((row, idx) => normalizeItem(row, idx + 1)).filter((r) => r.word);
+          } else {
+            items = cloneSeedItems();
+          }
+        } catch (_e) {
+          items = cloneSeedItems();
+        }
+      } else {
+        items = cloneSeedItems();
+        // Migrate any custom entries created in earlier versions
+        const legacyKeys = ['vocab_fr_dataset_multilevel_v1', 'fr_vocab_dataset_v3', 'fr_vocab_dataset_v2', 'edito_b1_vocab_v1'];
+        const seedWordSet = new Set(SEED_ITEMS.map((s) => s.word.toLowerCase()));
+        let nextId = items.length + 1;
+
+        legacyKeys.forEach((legacyKey) => {
+          const rawLegacy = readStorage(legacyKey);
+          if (!rawLegacy) return;
+          try {
+            const parsedLegacy = JSON.parse(rawLegacy);
+            if (Array.isArray(parsedLegacy)) {
+              parsedLegacy.forEach((entry) => {
+                const normalized = normalizeItem(entry, nextId);
+                if (normalized.word && !seedWordSet.has(normalized.word.toLowerCase())) {
+                  normalized.id = nextId++;
+                  items.push(normalized);
+                  seedWordSet.add(normalized.word.toLowerCase());
+                }
+              });
+            }
+          } catch (_e) {
+            // Ignore malformed legacy storage
+          }
+        });
+        persistItems();
+      }
+
+      if (savedSectionsRaw) {
+        try {
+          const parsedSecs = JSON.parse(savedSectionsRaw);
+          if (Array.isArray(parsedSecs)) {
+            customSections = parsedSecs
+              .filter((s) => s && s.section)
+              .map((s) => ({
+                level: String(s.level || DEFAULT_LEVEL).trim().toUpperCase(),
+                section: String(s.section).trim()
+              }));
+          }
+        } catch (_e) {
+          customSections = [];
+        }
+      }
+    }
+
+    function persistItems() {
+      writeStorage(STORAGE_KEY_ITEMS, JSON.stringify(items));
+    }
+
+    function persistCustomSections() {
+      writeStorage(STORAGE_KEY_SECTIONS, JSON.stringify(customSections));
+    }
+
+    function getNextId() {
+      return items.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+    }
+
+    // =========================================================================
+    // 4. CASCADING LEVEL & SECTION HELPERS (ALL SOURCES ALWAYS INCLUDED)
+    // =========================================================================
+    function getAvailableLevels() {
+      const set = new Set(STANDARD_LEVELS);
+      items.forEach((item) => {
+        if (item.level) set.add(item.level.toUpperCase());
+      });
+      customSections.forEach((cs) => {
+        if (cs.level) set.add(cs.level.toUpperCase());
+      });
+      return Array.from(set);
+    }
+
+    function getSectionsForLevel(level) {
+      const set = new Set();
+      items.forEach((item) => {
+        if (!item.section) return;
+        if (level === 'all' || item.level === level) {
+          set.add(item.section);
+        }
+      });
+      customSections.forEach((cs) => {
+        if (!cs.section) return;
+        if (level === 'all' || cs.level === level) {
+          set.add(cs.section);
+        }
+      });
+      return Array.from(set);
+    }
+
+    function registerSection(level, section) {
+      const cleanLevel = String(level || DEFAULT_LEVEL).trim().toUpperCase();
+      const cleanSection = String(section || '').trim();
+      if (!cleanSection) return;
+      const alreadyExists =
+        items.some((it) => it.level === cleanLevel && it.section === cleanSection) ||
+        customSections.some((cs) => cs.level === cleanLevel && cs.section === cleanSection);
+      if (!alreadyExists) {
+        customSections.push({ level: cleanLevel, section: cleanSection });
+        persistCustomSections();
+      }
+    }
+
+    function getLevelScopedItems() {
+      if (selectedLevel === 'all') return items.slice();
+      return items.filter((item) => item.level === selectedLevel);
+    }
+
+    function getScopedItems() {
+      const levelItems = getLevelScopedItems();
+      if (selectedSection === 'all') return levelItems;
+      return levelItems.filter((item) => item.section === selectedSection);
+    }
+
+    function handleLevelChange(newLevel) {
+      selectedLevel = newLevel || 'all';
+      const sections = getSectionsForLevel(selectedLevel);
+      if (selectedSection !== 'all' && !sections.includes(selectedSection)) {
+        selectedSection = sections.length > 0 ? sections[0] : 'all';
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      refreshAllUI();
+      if (activeTab === 'quiz') startNewQuiz();
+    }
+
+    function handleSectionChange(newSection) {
+      selectedSection = newSection || 'all';
+      fcIndex = 0;
+      fcFlipped = false;
+      refreshAllUI();
+      if (activeTab === 'quiz') startNewQuiz();
+    }
+
+    function renderScopeControls() {
+      const levels = getAvailableLevels();
+      const levelSelect = document.getElementById('level-select');
+      const quickLevelSelect = document.getElementById('quick-level');
+
+      // Populate NIVEAU dropdown
+      levelSelect.innerHTML =
+        `<option value="all" ${selectedLevel === 'all' ? 'selected' : ''}>Tous les niveaux (${items.length})</option>` +
+        levels
+          .map((lvl) => {
+            const count = items.filter((it) => it.level === lvl).length;
+            return `<option value="${escapeAttr(lvl)}" ${selectedLevel === lvl ? 'selected' : ''}>${escapeHtml(lvl)} (${count})</option>`;
+          })
+          .join('');
+
+      // Populate Quick-Add level selector
+      const activeQuickLvl = selectedLevel !== 'all' ? selectedLevel : DEFAULT_LEVEL;
+      quickLevelSelect.innerHTML = levels
+        .map(
+          (lvl) =>
+            `<option value="${escapeAttr(lvl)}" ${lvl === activeQuickLvl ? 'selected' : ''}>${escapeHtml(lvl)}</option>`
+        )
+        .join('');
+
+      // Populate SECTION dropdown (cascaded by selectedLevel)
+      const sections = getSectionsForLevel(selectedLevel);
+      const sectionSelect = document.getElementById('section-select');
+      const levelItems = getLevelScopedItems();
+
+      sectionSelect.innerHTML =
+        `<option value="all" ${selectedSection === 'all' ? 'selected' : ''}>Toutes les sections (${levelItems.length})</option>` +
+        sections
+          .map((sec) => {
+            const count = levelItems.filter((it) => it.section === sec).length;
+            return `<option value="${escapeAttr(sec)}" ${selectedSection === sec ? 'selected' : ''}>${escapeHtml(sec)} (${count})</option>`;
+          })
+          .join('');
+
+      // Populate Quick Section Pills + "+ Nouvelle section" button
+      const pillsRow = document.getElementById('section-pills-row');
+      let pillsHtml = `<button type="button" onclick="handleSectionChange('all')" class="px-3 py-1 rounded-full text-xs whitespace-nowrap transition cursor-pointer ${
+        selectedSection === 'all'
+          ? 'bg-amber-400 text-slate-950 font-extrabold shadow-xs'
+          : 'bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700'
+      }">Toutes les sections (${levelItems.length})</button>`;
+
+      sections.forEach((sec) => {
+        const count = levelItems.filter((it) => it.section === sec).length;
+        const isActive = selectedSection === sec;
+        pillsHtml += `<button type="button" onclick="handleSectionChange('${escapeJs(sec)}')" class="px-3 py-1 rounded-full text-xs whitespace-nowrap transition cursor-pointer ${
+          isActive
+            ? 'bg-amber-400 text-slate-950 font-extrabold shadow-xs'
+            : 'bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700'
+        }">${escapeHtml(sec)} (${count})</button>`;
+      });
+
+      pillsHtml += `<button type="button" onclick="openNewSectionModal()" class="px-3 py-1 rounded-full text-xs whitespace-nowrap font-bold bg-amber-400/15 hover:bg-amber-400/25 text-amber-300 border border-amber-400/35 transition cursor-pointer">+ Nouvelle section</button>`;
+
+      pillsRow.innerHTML = pillsHtml;
+
+      // Update Header & Active Scope Summaries
+      const scoped = getScopedItems();
+      const masteredCount = scoped.filter((it) => it.mastered).length;
+      const pct = scoped.length > 0 ? Math.round((masteredCount / scoped.length) * 100) : 0;
+
+      document.getElementById('header-count-badge').textContent = `${items.length} mot${items.length > 1 ? 's' : ''}`;
+      document.getElementById('scope-summary-text').textContent = `${masteredCount} / ${scoped.length} maîtrisés (${pct}%)`;
+      document.getElementById('scope-progress-fill').style.width = `${pct}%`;
+
+      const lvlLabel = selectedLevel === 'all' ? 'Tous niveaux' : selectedLevel;
+      const secLabel = selectedSection === 'all' ? 'Toutes les sections' : selectedSection;
+      document.getElementById('active-filter-badge').textContent = `${lvlLabel} • ${secLabel}`;
+    }
+
+    function populateTypeFilterDropdowns() {
+      const scoped = getScopedItems();
+      const types = Array.from(new Set(scoped.map((it) => it.type).filter(Boolean))).sort((a, b) =>
+        a.localeCompare(b, 'fr')
+      );
+
+      const fcSelect = document.getElementById('fc-type-filter');
+      const prevFc = fcSelect.value;
+      fcSelect.innerHTML =
+        `<option value="all">Tous les types (${scoped.length})</option>` +
+        types
+          .map((t) => {
+            const count = scoped.filter((it) => it.type === t).length;
+            return `<option value="${escapeAttr(t)}" ${t === prevFc ? 'selected' : ''}>${escapeHtml(t)} (${count})</option>`;
+          })
+          .join('');
+
+      const tableSelect = document.getElementById('table-type-filter');
+      const prevTable = tableSelect.value;
+      tableSelect.innerHTML =
+        `<option value="all">Tous les types</option>` +
+        types
+          .map((t) => `<option value="${escapeAttr(t)}" ${t === prevTable ? 'selected' : ''}>${escapeHtml(t)}</option>`)
+          .join('');
+    }
+
+    // =========================================================================
+    // 5. TAB SWITCHING
+    // =========================================================================
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const tabs = ['flashcards', 'quiz', 'table'];
+
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const view = document.getElementById(`view-${t}`);
+        if (t === tabName) {
+          btn.className =
+            'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-brandNavy text-white shadow-xs';
+          view.classList.remove('hidden');
+        } else {
+          btn.className =
+            'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100';
+          view.classList.add('hidden');
+        }
+      });
+
+      if (tabName === 'flashcards') {
+        rebuildFlashcardDeck(false);
+      } else if (tabName === 'quiz') {
+        startNewQuiz();
+      } else if (tabName === 'table') {
+        renderTable();
+      }
+    }
+
+    // =========================================================================
+    // 6. FLASHCARDS LOGIC & AUDIO (fr-FR)
+    // =========================================================================
+    function rebuildFlashcardDeck(resetPos = true) {
+      const scoped = getScopedItems();
+      const typeVal = document.getElementById('fc-type-filter').value;
+      const statusVal = document.getElementById('fc-status-filter').value;
+
+      fcDeck = scoped.filter((item) => {
+        if (typeVal !== 'all' && item.type !== typeVal) return false;
+        if (statusVal === 'mastered' && !item.mastered) return false;
+        if (statusVal === 'review' && item.mastered) return false;
+        return true;
+      });
+
+      if (resetPos || fcIndex >= fcDeck.length) {
+        fcIndex = 0;
+      }
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function handleFlashcardFilterChange() {
+      rebuildFlashcardDeck(true);
+    }
+
+    function resetFlashcardFilters() {
+      document.getElementById('fc-type-filter').value = 'all';
+      document.getElementById('fc-status-filter').value = 'all';
+      rebuildFlashcardDeck(true);
+    }
+
+    function shuffleFlashcards() {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      fcFlipped = false;
+      renderFlashcard();
+      showToast('Cartes mélangées.');
+    }
+
+    function renderFlashcard() {
+      const emptyEl = document.getElementById('fc-empty-state');
+      const stageEl = document.getElementById('fc-stage');
+      const counterEl = document.getElementById('fc-counter');
+
+      if (fcDeck.length === 0) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        counterEl.textContent = 'Carte 0 / 0';
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+
+      const card = fcDeck[fcIndex];
+      counterEl.textContent = `Carte ${fcIndex + 1} / ${fcDeck.length}`;
+
+      const inner = document.getElementById('flashcard-inner');
+      inner.classList.toggle('is-flipped', fcFlipped);
+
+      // Front face fields
+      document.getElementById('fc-front-level').textContent = card.level;
+      document.getElementById('fc-front-section').textContent = card.section;
+      document.getElementById('fc-front-type').textContent = card.type;
+      document.getElementById('fc-front-word').textContent = card.word;
+
+      const statusPill = document.getElementById('fc-status-pill');
+      if (card.mastered) {
+        statusPill.className = 'px-3 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-100 text-emerald-800';
+        statusPill.textContent = '✓ Maîtrisé';
+      } else {
+        statusPill.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-900';
+        statusPill.textContent = 'À revoir';
+      }
+
+      // Back face fields
+      document.getElementById('fc-back-level').textContent = card.level;
+      document.getElementById('fc-back-word').textContent = card.word;
+      document.getElementById('fc-back-type').textContent = card.type;
+      document.getElementById('fc-back-explanation').textContent = card.explanation || '—';
+
+      const noteBox = document.getElementById('fc-back-note-box');
+      if (card.note) {
+        noteBox.classList.remove('hidden');
+        document.getElementById('fc-back-note').textContent = card.note;
+      } else {
+        noteBox.classList.add('hidden');
+      }
+
+      const exBox = document.getElementById('fc-back-examples-box');
+      if (card.examples) {
+        exBox.classList.remove('hidden');
+        document.getElementById('fc-back-examples').textContent = card.examples;
+      } else {
+        exBox.classList.add('hidden');
+      }
+
+      document.getElementById('fc-back-english').textContent = card.english || '—';
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('flashcard-inner').classList.toggle('is-flipped', fcFlipped);
+    }
+
+    function nextCard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function prevCard() {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      fcFlipped = false;
+      renderFlashcard();
+    }
+
+    function setCardMastery(isMastered) {
+      if (fcDeck.length === 0) return;
+      const current = fcDeck[fcIndex];
+      const target = items.find((it) => it.id === current.id);
+      if (target) {
+        target.mastered = isMastered;
+        persistItems();
+      }
+      current.mastered = isMastered;
+      renderScopeControls();
+      showToast(isMastered ? `« ${current.word} » marqué comme maîtrisé.` : `« ${current.word} » marqué à revoir.`);
+      nextCard();
+    }
+
+    function editCurrentCard() {
+      if (fcDeck.length === 0) return;
+      openWordModal(fcDeck[fcIndex]);
+    }
+
+    function deleteCurrentCard() {
+      if (fcDeck.length === 0) return;
+      const target = fcDeck[fcIndex];
+      deleteWordById(target.id);
+    }
+
+    function speakFrench(text) {
+      if (!text) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = 'fr-FR';
+          utterance.rate = 0.96;
+          window.speechSynthesis.speak(utterance);
+          return;
+        }
+      } catch (_err) {
+        // Fallback below
+      }
+      showToast('Synthèse vocale non disponible sur ce navigateur.');
+    }
+
+    function speakCurrentWord() {
+      if (fcDeck.length === 0) return;
+      speakFrench(fcDeck[fcIndex].word);
+    }
+
+    function speakCurrentExamples() {
+      if (fcDeck.length === 0) return;
+      speakFrench(fcDeck[fcIndex].examples);
+    }
+
+    // =========================================================================
+    // 7. MODE QUIZ LOGIC
+    // =========================================================================
+    function startNewQuiz(customPool = null) {
+      const pool = Array.isArray(customPool) ? customPool : getScopedItems();
+      const insufficientEl = document.getElementById('quiz-insufficient');
+      const cardEl = document.getElementById('quiz-card');
+      const summaryEl = document.getElementById('quiz-summary');
+
+      if (pool.length < 2) {
+        insufficientEl.classList.remove('hidden');
+        cardEl.classList.add('hidden');
+        summaryEl.classList.add('hidden');
+        document.getElementById('quiz-score-badge').textContent = 'Score : 0 / 0';
+        return;
+      }
+
+      insufficientEl.classList.add('hidden');
+      summaryEl.classList.add('hidden');
+      cardEl.classList.remove('hidden');
+
+      const mode = document.getElementById('quiz-mode-select').value;
+      const shuffled = pool.slice().sort(() => Math.random() - 0.5).slice(0, 12);
+      const distractorPool = items.length >= 4 ? items : pool;
+
+      quizQuestions = shuffled.map((item) => {
+        const direction =
+          mode === 'mixed' ? (Math.random() < 0.5 ? 'exp-to-word' : 'word-to-en') : mode;
+
+        if (direction === 'word-to-en') {
+          const correct = item.english || item.explanation;
+          const distractors = distractorPool
+            .filter((d) => d.id !== item.id && (d.english || d.explanation) && (d.english || d.explanation) !== correct)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+            .map((d) => d.english || d.explanation);
+
+          const choices = Array.from(new Set([correct, ...distractors])).sort(() => Math.random() - 0.5);
+          return {
+            item,
+            subtitle: 'Quelle est la traduction anglaise de ce terme français ?',
+            prompt: item.word,
+            correct,
+            choices
+          };
+        } else {
+          const correct = item.word;
+          const distractors = distractorPool
+            .filter((d) => d.id !== item.id && d.word && d.word !== correct)
+            .sort(() => Math.random() - 0.5)
+            .slice(0, 3)
+            .map((d) => d.word);
+
+          const choices = Array.from(new Set([correct, ...distractors])).sort(() => Math.random() - 0.5);
+          return {
+            item,
+            subtitle: 'Quel mot ou expression correspond à cette explication ?',
+            prompt: item.explanation || item.english,
+            correct,
+            choices
+          };
+        }
+      });
+
+      quizIndex = 0;
+      quizScore = 0;
+      quizAnswered = false;
+      quizMissedItems = [];
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const total = quizQuestions.length;
+      document.getElementById('quiz-score-badge').textContent = `Score : ${quizScore} / ${total}`;
+
+      if (quizIndex >= total) {
+        document.getElementById('quiz-card').classList.add('hidden');
+        const summaryEl = document.getElementById('quiz-summary');
+        summaryEl.classList.remove('hidden');
+        const pct = Math.round((quizScore / total) * 100);
+        document.getElementById('quiz-final-score').textContent =
+          `Vous avez obtenu ${quizScore} / ${total} (${pct} %).`;
+
+        const retryBtn = document.getElementById('quiz-retry-missed-btn');
+        if (quizMissedItems.length >= 2) {
+          retryBtn.classList.remove('hidden');
+          retryBtn.textContent = `Réessayer les mots manqués (${quizMissedItems.length})`;
+        } else {
+          retryBtn.classList.add('hidden');
+        }
+        return;
+      }
+
+      const q = quizQuestions[quizIndex];
+      quizAnswered = false;
+
+      document.getElementById('quiz-progress-label').textContent = `Question ${quizIndex + 1} sur ${total}`;
+      document.getElementById('quiz-item-level').textContent = q.item.level;
+      document.getElementById('quiz-prompt-subtitle').textContent = q.subtitle;
+      document.getElementById('quiz-question-text').textContent = q.prompt;
+
+      const feedbackBar = document.getElementById('quiz-feedback-bar');
+      feedbackBar.classList.add('hidden');
+
+      const grid = document.getElementById('quiz-options-grid');
+      grid.innerHTML = q.choices
+        .map(
+          (choice, idx) => `
+          <button
+            type="button"
+            data-choice="${escapeAttr(choice)}"
+            onclick="selectQuizAnswer(this)"
+            class="w-full text-left px-4 py-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-300 text-sm sm:text-base font-bold text-slate-800 transition flex items-center gap-3 cursor-pointer"
+          >
+            <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-xs font-extrabold flex items-center justify-center shrink-0">
+              ${String.fromCharCode(65 + idx)}
+            </span>
+            <span>${escapeHtml(choice)}</span>
+          </button>
+        `
+        )
+        .join('');
+    }
+
+    function selectQuizAnswer(btnEl) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const chosen = btnEl.getAttribute('data-choice');
+      const q = quizQuestions[quizIndex];
+      const isCorrect = chosen === q.correct;
+
+      const buttons = document.querySelectorAll('#quiz-options-grid button');
+      buttons.forEach((b) => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-amber-50', 'hover:border-amber-300', 'cursor-pointer');
+        const val = b.getAttribute('data-choice');
+        if (val === q.correct) {
+          b.className =
+            'w-full text-left px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-sm sm:text-base font-extrabold text-emerald-950 flex items-center gap-3';
+        } else if (val === chosen && !isCorrect) {
+          b.className =
+            'w-full text-left px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-500 text-sm sm:text-base font-bold text-rose-950 flex items-center gap-3';
+        } else {
+          b.className =
+            'w-full text-left px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm sm:text-base font-medium text-slate-400 flex items-center gap-3';
+        }
+      });
+
+      const feedbackBar = document.getElementById('quiz-feedback-bar');
+      const feedbackText = document.getElementById('quiz-feedback-text');
+      feedbackBar.classList.remove('hidden');
+
+      if (isCorrect) {
+        quizScore++;
+        feedbackBar.className =
+          'rounded-2xl p-4 bg-emerald-50 border border-emerald-200 text-emerald-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        feedbackText.textContent = `Bravo ! « ${q.item.word} » = ${q.item.english}.`;
+      } else {
+        quizMissedItems.push(q.item);
+        feedbackBar.className =
+          'rounded-2xl p-4 bg-rose-50 border border-rose-200 text-rose-900 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3';
+        feedbackText.textContent = `Bonne réponse : « ${q.correct} » (${q.item.word} — ${q.item.english}).`;
+      }
+
+      document.getElementById('quiz-score-badge').textContent = `Score : ${quizScore} / ${quizQuestions.length}`;
+    }
+
+    function nextQuizQuestion() {
+      quizIndex++;
+      renderQuizQuestion();
+    }
+
+    function retryMissedQuiz() {
+      if (quizMissedItems.length >= 2) {
+        startNewQuiz(quizMissedItems);
+      }
+    }
+
+    // =========================================================================
+    // 8. TABLE DATASET VIEW & INLINE QUICK-ADD
+    // =========================================================================
+    function sortTableBy(field) {
+      if (tableSortField === field) {
+        tableSortAsc = !tableSortAsc;
+      } else {
+        tableSortField = field;
+        tableSortAsc = true;
+      }
+      renderTable();
+    }
+
+    function renderTable() {
+      const scoped = getScopedItems();
+      const query = (document.getElementById('table-search-input').value || '').trim().toLowerCase();
+      const typeFilter = document.getElementById('table-type-filter').value;
+      const statusFilter = document.getElementById('table-status-filter').value;
+
+      let filtered = scoped.filter((item) => {
+        if (typeFilter !== 'all' && item.type !== typeFilter) return false;
+        if (statusFilter === 'mastered' && !item.mastered) return false;
+        if (statusFilter === 'review' && item.mastered) return false;
+
+        if (!query) return true;
+        const searchable = [
+          item.level,
+          item.word,
+          item.type,
+          item.explanation,
+          item.note,
+          item.examples,
+          item.english,
+          item.section
+        ]
+          .join(' ')
+          .toLowerCase();
+        return searchable.includes(query);
+      });
+
+      filtered.sort((a, b) => {
+        let valA = a[tableSortField];
+        let valB = b[tableSortField];
+        if (typeof valA === 'boolean') {
+          valA = valA ? 1 : 0;
+          valB = valB ? 1 : 0;
+        }
+        if (typeof valA === 'number' && typeof valB === 'number') {
+          return tableSortAsc ? valA - valB : valB - valA;
+        }
+        const cmp = String(valA || '').localeCompare(String(valB || ''), 'fr', { sensitivity: 'base' });
+        return tableSortAsc ? cmp : -cmp;
+      });
+
+      document.getElementById('table-row-count').textContent =
+        `${filtered.length} ligne${filtered.length > 1 ? 's' : ''}`;
+
+      const tbody = document.getElementById('dataset-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11" class="py-10 px-4 text-center text-sm text-slate-500 font-semibold">
+              Aucun mot ne correspond à votre recherche dans cette sélection.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (item, index) => `
+          <tr class="hover:bg-slate-50/90 transition align-top">
+            <td class="py-3 px-3 font-bold text-slate-400 whitespace-nowrap">${index + 1}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-brandNavy text-amber-400 text-xs font-extrabold">
+                ${escapeHtml(item.level)}
+              </span>
+            </td>
+            <td class="py-3 px-3 font-extrabold text-slate-900 min-w-[160px]">
+              <div class="flex items-start gap-1.5">
+                <span>${escapeHtml(item.word)}</span>
+                <button
+                  type="button"
+                  onclick="speakFrench('${escapeJs(item.word)}')"
+                  title="Écouter"
+                  class="text-slate-400 hover:text-amber-600 shrink-0 mt-0.5 cursor-pointer"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200 text-xs font-bold">
+                ${escapeHtml(item.type)}
+              </span>
+            </td>
+            <td class="py-3 px-3 text-slate-700 min-w-[200px]">${escapeHtml(item.explanation)}</td>
+            <td class="py-3 px-3 text-slate-600 text-xs min-w-[180px]">${escapeHtml(item.note || '—')}</td>
+            <td class="py-3 px-3 text-slate-600 italic text-xs min-w-[220px]">${escapeHtml(item.examples || '—')}</td>
+            <td class="py-3 px-3 font-bold text-emerald-700 min-w-[140px]">${escapeHtml(item.english)}</td>
+            <td class="py-3 px-3 text-xs font-semibold text-slate-500 min-w-[150px]">${escapeHtml(item.section)}</td>
+            <td class="py-3 px-3 whitespace-nowrap">
+              <button
+                type="button"
+                onclick="toggleRowMastery(${item.id})"
+                class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer ${
+                  item.mastered
+                    ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                    : 'bg-slate-100 text-slate-600 hover:bg-amber-100 hover:text-amber-900'
+                }"
+              >
+                ${item.mastered ? '✓ Maîtrisé' : 'À revoir'}
+              </button>
+            </td>
+            <td class="py-3 px-3 text-right whitespace-nowrap">
+              <div class="inline-flex items-center gap-1">
+                <button
+                  type="button"
+                  onclick="openWordModalById(${item.id})"
+                  title="Modifier"
+                  class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                  </svg>
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteWordById(${item.id})"
+                  title="Supprimer"
+                  class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 transition cursor-pointer"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        `
+        )
+        .join('');
+    }
+
+    function toggleRowMastery(id) {
+      const target = items.find((it) => it.id === id);
+      if (!target) return;
+      target.mastered = !target.mastered;
+      persistItems();
+      renderScopeControls();
+      renderTable();
+    }
+
+    function handleQuickAdd(event) {
+      event.preventDefault();
+      const word = document.getElementById('quick-word').value.trim();
+      if (!word) return;
+
+      const level = (document.getElementById('quick-level').value || DEFAULT_LEVEL).trim().toUpperCase();
+      const section = selectedSection !== 'all' ? selectedSection : DEFAULT_SECTION;
+      const type = document.getElementById('quick-type').value.trim() || 'Expression';
+      const explanation = document.getElementById('quick-explanation').value.trim();
+      const english = document.getElementById('quick-english').value.trim();
+
+      registerSection(level, section);
+
+      items.push({
+        id: getNextId(),
+        level,
+        section,
+        source: DEFAULT_SOURCE,
+        word,
+        type,
+        explanation,
+        note: '',
+        examples: '',
+        english,
+        mastered: false
+      });
+
+      persistItems();
+      document.getElementById('quick-word').value = '';
+      document.getElementById('quick-type').value = '';
+      document.getElementById('quick-explanation').value = '';
+      document.getElementById('quick-english').value = '';
+
+      refreshAllUI();
+      showToast(`« ${word} » (${level}) ajouté au dataset.`);
+    }
+
+    // =========================================================================
+    // 9. MODALS: ADD/EDIT WORD, NEW SECTION (+ BULK), IMPORT/EXPORT
+    // =========================================================================
+    function openWordModalById(id) {
+      const found = items.find((it) => it.id === id);
+      if (found) openWordModal(found);
+    }
+
+    function updateModalSectionSuggestions() {
+      const lvlVal = (document.getElementById('modal-level').value || 'all').trim().toUpperCase();
+      const secs = getSectionsForLevel(lvlVal || 'all');
+      document.getElementById('modal-section-list').innerHTML = secs
+        .map((s) => `<option value="${escapeAttr(s)}"></option>`)
+        .join('');
+    }
+
+    function openWordModal(existing = null) {
+      const levels = getAvailableLevels();
+      document.getElementById('modal-level-list').innerHTML = levels
+        .map((l) => `<option value="${escapeAttr(l)}"></option>`)
+        .join('');
+
+      const defaultLvl = selectedLevel !== 'all' ? selectedLevel : DEFAULT_LEVEL;
+      const defaultSec = selectedSection !== 'all' ? selectedSection : DEFAULT_SECTION;
+
+      if (existing) {
+        document.getElementById('word-modal-title').textContent = 'Modifier le mot / expression';
+        document.getElementById('modal-word-id').value = String(existing.id);
+        document.getElementById('modal-level').value = existing.level || defaultLvl;
+        document.getElementById('modal-section').value = existing.section || defaultSec;
+        document.getElementById('modal-word').value = existing.word || '';
+        document.getElementById('modal-type').value = existing.type || '';
+        document.getElementById('modal-explanation').value = existing.explanation || '';
+        document.getElementById('modal-note').value = existing.note || '';
+        document.getElementById('modal-examples').value = existing.examples || '';
+        document.getElementById('modal-english').value = existing.english || '';
+      } else {
+        document.getElementById('word-modal-title').textContent = 'Ajouter un mot au dataset';
+        document.getElementById('modal-word-id').value = '';
+        document.getElementById('modal-level').value = defaultLvl;
+        document.getElementById('modal-section').value = defaultSec;
+        document.getElementById('modal-word').value = '';
+        document.getElementById('modal-type').value = '';
+        document.getElementById('modal-explanation').value = '';
+        document.getElementById('modal-note').value = '';
+        document.getElementById('modal-examples').value = '';
+        document.getElementById('modal-english').value = '';
+      }
+
+      updateModalSectionSuggestions();
+      document.getElementById('word-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('modal-word').focus(), 40);
+    }
+
+    function closeWordModal() {
+      document.getElementById('word-modal').classList.add('hidden');
+    }
+
+    function saveWordModal(event) {
+      event.preventDefault();
+      const editId = document.getElementById('modal-word-id').value;
+      const level = (document.getElementById('modal-level').value || DEFAULT_LEVEL).trim().toUpperCase();
+      const section = document.getElementById('modal-section').value.trim() || DEFAULT_SECTION;
+      const word = document.getElementById('modal-word').value.trim();
+      const type = document.getElementById('modal-type').value.trim() || 'Expression';
+      const explanation = document.getElementById('modal-explanation').value.trim();
+      const note = document.getElementById('modal-note').value.trim();
+      const examples = document.getElementById('modal-examples').value.trim();
+      const english = document.getElementById('modal-english').value.trim();
+
+      if (!word) return;
+      registerSection(level, section);
+
+      if (editId) {
+        const target = items.find((it) => Number(it.id) === Number(editId));
+        if (target) {
+          target.level = level;
+          target.section = section;
+          target.word = word;
+          target.type = type;
+          target.explanation = explanation;
+          target.note = note;
+          target.examples = examples;
+          target.english = english;
+          persistItems();
+          closeWordModal();
+          refreshAllUI();
+          showToast(`« ${word} » mis à jour.`);
+          return;
+        }
+      }
+
+      items.push({
+        id: getNextId(),
+        level,
+        section,
+        source: DEFAULT_SOURCE,
+        word,
+        type,
+        explanation,
+        note,
+        examples,
+        english,
+        mastered: false
+      });
+
+      persistItems();
+      closeWordModal();
+      refreshAllUI();
+      showToast(`« ${word} » (${level}) ajouté.`);
+    }
+
+    function deleteWordById(id) {
+      const idx = items.findIndex((it) => it.id === id);
+      if (idx === -1) return;
+      const removed = items[idx];
+      items.splice(idx, 1);
+      persistItems();
+      refreshAllUI();
+      showToast(`« ${removed.word} » supprimé.`);
+    }
+
+    // New Section + Bulk Modal
+    function openNewSectionModal() {
+      const levels = getAvailableLevels();
+      document.getElementById('new-section-level-list').innerHTML = levels
+        .map((lvl) => `<option value="${escapeAttr(lvl)}"></option>`)
+        .join('');
+      const defaultLvl = selectedLevel !== 'all' ? selectedLevel : DEFAULT_LEVEL;
+      document.getElementById('new-section-level').value = defaultLvl;
+      document.getElementById('new-section-name').value = '';
+      document.getElementById('new-section-bulk').value = '';
+      document.getElementById('new-section-file').value = '';
+      document.getElementById('new-section-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('new-section-name').focus(), 40);
+    }
+
+    function closeNewSectionModal() {
+      document.getElementById('new-section-modal').classList.add('hidden');
+    }
+
+    function loadSectionBulkFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('new-section-bulk').value = String(e.target.result || '');
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function parseBulkEntries(raw, defaultLvl, defaultSec) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) return [];
+      const parsedRows = [];
+      let nextId = getNextId();
+
+      if (trimmed.startsWith('[') || trimmed.startsWith('{')) {
+        const parsed = JSON.parse(trimmed);
+        const list = Array.isArray(parsed) ? parsed : [parsed];
+        list.forEach((entry) => {
+          const word = String(entry.word || entry.term || '').trim();
+          if (!word) return;
+          const lvl = String(entry.level || entry.niveau || defaultLvl).trim().toUpperCase();
+          const sec = String(entry.section || defaultSec).trim();
+          registerSection(lvl, sec);
+          parsedRows.push({
+            id: nextId++,
+            level: lvl,
+            section: sec,
+            source: String(entry.source || DEFAULT_SOURCE).trim(),
+            word,
+            type: String(entry.type || 'Expression').trim(),
+            explanation: String(entry.explanation || '').trim(),
+            note: String(entry.note || '').trim(),
+            examples: String(entry.examples || entry.usage || '').trim(),
+            english: String(entry.english || '').trim(),
+            mastered: Boolean(entry.mastered)
+          });
+        });
+        return parsedRows;
+      }
+
+      const lines = trimmed.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+      if (lines.length === 0) return [];
+      const sep = lines[0].includes(';') ? ';' : ',';
+      let headers = null;
+
+      lines.forEach((line, rowIndex) => {
+        const cells = parseCsvLine(line, sep);
+        const lower = cells.map((c) => c.trim().toLowerCase());
+
+        if (rowIndex === 0 && (lower.includes('word') || lower.includes('term') || lower.includes('mot'))) {
+          headers = {};
+          lower.forEach((h, i) => {
+            headers[h] = i;
+          });
+          return;
+        }
+
+        if (headers) {
+          const pick = (...keys) => {
+            for (const k of keys) {
+              if (Object.prototype.hasOwnProperty.call(headers, k)) {
+                return (cells[headers[k]] || '').trim();
+              }
+            }
+            return '';
+          };
+          const word = pick('word', 'term', 'mot');
+          if (!word) return;
+          const lvl = (pick('level', 'niveau') || defaultLvl).toUpperCase();
+          const sec = pick('section') || defaultSec;
+          registerSection(lvl, sec);
+          parsedRows.push({
+            id: nextId++,
+            level: lvl,
+            section: sec,
+            source: pick('source') || DEFAULT_SOURCE,
+            word,
+            type: pick('type') || 'Expression',
+            explanation: pick('explanation', 'explication'),
+            note: pick('note'),
+            examples: pick('examples', 'exemples', 'usage'),
+            english: pick('english', 'anglais'),
+            mastered: pick('mastered').toLowerCase() === 'true'
+          });
+        } else {
+          const startsWithId = /^\d+$/.test((cells[0] || '').trim());
+          const off = startsWithId ? 1 : 0;
+          const firstCellUpper = (cells[off] || '').trim().toUpperCase();
+          const hasLevelFirst = STANDARD_LEVELS.includes(firstCellUpper) || /^[ABC][12]$/.test(firstCellUpper);
+
+          if (hasLevelFirst) {
+            const lvl = firstCellUpper || defaultLvl;
+            const sec = (cells[off + 1] || defaultSec).trim();
+            const word = (cells[off + 2] || '').trim();
+            if (!word) return;
+            registerSection(lvl, sec);
+            parsedRows.push({
+              id: nextId++,
+              level: lvl,
+              section: sec,
+              source: DEFAULT_SOURCE,
+              word,
+              type: (cells[off + 3] || 'Expression').trim(),
+              explanation: (cells[off + 4] || '').trim(),
+              note: (cells[off + 5] || '').trim(),
+              examples: (cells[off + 6] || '').trim(),
+              english: (cells[off + 7] || '').trim(),
+              mastered: false
+            });
+          } else {
+            const word = (cells[off] || '').trim();
+            if (!word) return;
+            registerSection(defaultLvl, defaultSec);
+            parsedRows.push({
+              id: nextId++,
+              level: defaultLvl,
+              section: defaultSec,
+              source: DEFAULT_SOURCE,
+              word,
+              type: (cells[off + 1] || 'Expression').trim(),
+              explanation: (cells[off + 2] || '').trim(),
+              note: (cells[off + 3] || '').trim(),
+              examples: (cells[off + 4] || '').trim(),
+              english: (cells[off + 5] || '').trim(),
+              mastered: false
+            });
+          }
+        }
+      });
+
+      return parsedRows;
+    }
+
+    function submitNewSection(event) {
+      event.preventDefault();
+      const lvl = (document.getElementById('new-section-level').value || DEFAULT_LEVEL).trim().toUpperCase();
+      const name = document.getElementById('new-section-name').value.trim();
+      const bulkRaw = document.getElementById('new-section-bulk').value.trim();
+      if (!name) return;
+
+      registerSection(lvl, name);
+      let addedCount = 0;
+
+      if (bulkRaw) {
+        try {
+          const bulkRows = parseBulkEntries(bulkRaw, lvl, name);
+          if (bulkRows.length > 0) {
+            items.push(...bulkRows);
+            persistItems();
+            addedCount = bulkRows.length;
+          }
+        } catch (_err) {
+          showToast('Format JSON ou CSV invalide dans le champ groupé.');
+          return;
+        }
+      }
+
+      closeNewSectionModal();
+      selectedLevel = lvl;
+      selectedSection = name;
+      refreshAllUI();
+      showToast(
+        addedCount > 0
+          ? `Section « ${name} » (${lvl}) créée avec ${addedCount} mot(s).`
+          : `Section « ${name} » (${lvl}) créée.`
+      );
+    }
+
+    // Import / Export Modal
+    function openIoModal() {
+      document.getElementById('io-modal').classList.remove('hidden');
+    }
+
+    function closeIoModal() {
+      document.getElementById('io-modal').classList.add('hidden');
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function exportJSON() {
+      triggerDownload(
+        'edito_lexique_francais.json',
+        JSON.stringify(items, null, 2),
+        'application/json;charset=utf-8;'
+      );
+      showToast('Dataset JSON téléchargé.');
+    }
+
+    function csvCell(val) {
+      const str = String(val ?? '');
+      if (/[",\n\r]/.test(str)) {
+        return `"${str.replace(/"/g, '""')}"`;
+      }
+      return str;
+    }
+
+    function exportCSV() {
+      const headers = ['id', 'level', 'section', 'source', 'word', 'type', 'explanation', 'note', 'examples', 'english', 'mastered'];
+      const lines = [headers.join(',')];
+      items.forEach((row) => {
+        lines.push(headers.map((h) => csvCell(row[h])).join(','));
+      });
+      triggerDownload(
+        'edito_lexique_francais.csv',
+        '\uFEFF' + lines.join('\n'),
+        'text/csv;charset=utf-8;'
+      );
+      showToast('Dataset CSV téléchargé.');
+    }
+
+    function loadImportFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('io-import-text').value = String(e.target.result || '');
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function parseCsvLine(line, sep) {
+      const result = [];
+      let current = '';
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            current += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === sep && !inQuotes) {
+          result.push(current);
+          current = '';
+        } else {
+          current += ch;
+        }
+      }
+      result.push(current);
+      return result;
+    }
+
+    function handleImportSubmit(event) {
+      event.preventDefault();
+      const raw = document.getElementById('io-import-text').value.trim();
+      if (!raw) {
+        showToast('Collez du contenu JSON ou CSV avant d’importer.');
+        return;
+      }
+
+      const fallbackLevel = selectedLevel !== 'all' ? selectedLevel : DEFAULT_LEVEL;
+      const fallbackSection = selectedSection !== 'all' ? selectedSection : DEFAULT_SECTION;
+
+      try {
+        const imported = parseBulkEntries(raw, fallbackLevel, fallbackSection);
+        if (imported.length === 0) {
+          showToast('Aucune ligne valide détectée.');
+          return;
+        }
+
+        items.push(...imported);
+        persistItems();
+        document.getElementById('io-import-text').value = '';
+        document.getElementById('io-file-input').value = '';
+        closeIoModal();
+        refreshAllUI();
+        showToast(`${imported.length} mot(s) importé(s) avec succès.`);
+      } catch (_err) {
+        showToast('Format JSON ou CSV invalide.');
+      }
+    }
+
+    function resetDefaultDataset() {
+      items = cloneSeedItems();
+      customSections = [];
+      selectedLevel = DEFAULT_LEVEL;
+      selectedSection = DEFAULT_SECTION;
+      persistItems();
+      persistCustomSections();
+      closeIoModal();
+      refreshAllUI();
+      showToast('Dataset par défaut (35 mots) restauré.');
+    }
+
+    // =========================================================================
+    // 10. UI REFRESH, KEYBOARD SHORTCUTS & ESCAPING HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(message) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = message;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str);
+    }
+
+    function escapeJs(str) {
+      return String(str ?? '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, '\\n')
+        .replace(/\r/g, '');
+    }
+
+    function refreshAllUI() {
+      renderScopeControls();
+      populateTypeFilterDropdowns();
+      rebuildFlashcardDeck(false);
+      if (activeTab === 'table') renderTable();
+      if (activeTab === 'quiz') startNewQuiz();
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (e.key === 'Escape') {
+        closeWordModal();
+        closeNewSectionModal();
+        closeIoModal();
+        return;
+      }
+
+      const modalOpen =
+        !document.getElementById('word-modal').classList.contains('hidden') ||
+        !document.getElementById('new-section-modal').classList.contains('hidden') ||
+        !document.getElementById('io-modal').classList.contains('hidden');
+      if (modalOpen) return;
+
+      if (activeTab === 'flashcards') {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          flipCard();
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextCard();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevCard();
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initData();
+      refreshAllUI();
+    });
+  </script>
+</body>
+</html>

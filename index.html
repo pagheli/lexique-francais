@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lexique Français · Édito</title>
-  <!-- Fonts: Figtree (body) and Fraunces (headings) -->
+  <!-- Font: Figtree -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -28,16 +28,10 @@
     };
   </script>
   <style>
-    /* Body font: Figtree on all elements; headings use Fraunces (below) */
+    /* Figtree on all elements */
     *, *::before, *::after {
       font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       box-sizing: border-box;
-    }
-
-    h1, h2, h3:not(.uppercase) {
-      font-family: 'Fraunces', Georgia, 'Times New Roman', serif !important;
-      font-weight: 700 !important;
-      letter-spacing: -0.01em;
     }
 
     /* Flush zero-margin top spacing for clean standalone or embedded presentation */
@@ -368,7 +362,7 @@
 
                 <!-- Center French Word & Audio Button -->
                 <div class="my-auto py-6 text-center space-y-4">
-                  <h2 id="fc-front-word" class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight break-words">
+                  <h2 id="fc-front-word" class="text-[38px] font-extrabold text-slate-900 tracking-tight leading-tight break-words">
                     les aînés / les anciens
                   </h2>
                   <div class="flex items-center justify-center gap-2.5" onclick="event.stopPropagation()">
@@ -716,11 +710,11 @@
         <!-- Main Responsive Dataset Table -->
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[1050px]">
+            <table class="w-full text-left border-collapse min-w-[1100px]">
               <thead>
                 <tr class="bg-brandNavy text-white text-xs font-extrabold uppercase tracking-wider">
-                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('id')">N&deg; &#8597;</th>
-                  <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('level')">Niveau &#8597;</th>
+                  <th class="py-3.5 px-3 whitespace-nowrap min-w-[76px] cursor-pointer hover:text-amber-300" onclick="sortTableBy('id')">N&deg; &#8597;</th>
+                  <th class="py-3.5 px-3 whitespace-nowrap min-w-[110px] cursor-pointer hover:text-amber-300" onclick="sortTableBy('level')">Niveau &#8597;</th>
                   <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('word')">Mot / Expression &#8597;</th>
                   <th class="py-3.5 px-3 cursor-pointer hover:text-amber-300" onclick="sortTableBy('type')">Type &#8597;</th>
                   <th class="py-3.5 px-3">Explication courte</th>
@@ -742,10 +736,10 @@
 
   <!-- FOOTER -->
   <footer class="mt-6 border-t border-slate-800 bg-[#080f1e] text-slate-400">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid gap-3 md:gap-6 md:grid-cols-3 text-xs leading-snug">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid gap-3 md:gap-6 md:grid-cols-4 text-xs leading-snug">
       <div class="space-y-0.5">
         <p class="text-slate-200 text-sm font-bold">Lexique Français</p>
-        <p>Vocabulaire des manuels Édito, niveaux A1 à C1. Cartes, quiz et tableau pour réviser mot par mot.</p>
+        <p>Vocabulaire Édito, A1 à C2.</p>
       </div>
       <div class="space-y-0.5">
         <p class="text-slate-200 text-sm font-bold">À savoir</p>
@@ -756,6 +750,9 @@
         <p class="text-slate-200 text-sm font-bold">Liens</p>
         <p><a class="underline decoration-slate-600 hover:text-white hover:decoration-white" href="https://github.com/pagheli/lexique-francais/issues" target="_blank" rel="noopener noreferrer">Signaler une erreur</a></p>
         <p><a class="underline decoration-slate-600 hover:text-white hover:decoration-white" href="https://github.com/pagheli/lexique-francais" target="_blank" rel="noopener noreferrer">Code source sur GitHub</a></p>
+      </div>
+      <div class="space-y-1.5">
+        <p><a class="inline-block bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm px-4 py-2 rounded-xl transition" href="https://ko-fi.com/E4K82C87UY" target="_blank" rel="noopener noreferrer">Soutenir le site</a></p>
       </div>
     </div>
     <div class="border-t border-slate-800">

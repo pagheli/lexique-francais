@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Lexique Français · Édito</title>
-  <!-- Load Google Font: Plus Jakarta Sans -->
+  <!-- Fonts: Figtree (body) and Fraunces (headings) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:wght@600;700&display=swap" rel="stylesheet" />
   <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -15,7 +15,7 @@
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
+            sans: ['Figtree', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif']
           },
           colors: {
             brandNavy: '#0f172a',
@@ -28,10 +28,16 @@
     };
   </script>
   <style>
-    /* Enforce Plus Jakarta Sans uniformly across ALL elements */
+    /* Body font: Figtree on all elements; headings use Fraunces (below) */
     *, *::before, *::after {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       box-sizing: border-box;
+    }
+
+    h1, h2, h3:not(.uppercase) {
+      font-family: 'Fraunces', Georgia, 'Times New Roman', serif !important;
+      font-weight: 700 !important;
+      letter-spacing: -0.01em;
     }
 
     /* Flush zero-margin top spacing for clean standalone or embedded presentation */
@@ -362,7 +368,7 @@
 
                 <!-- Center French Word & Audio Button -->
                 <div class="my-auto py-6 text-center space-y-4">
-                  <h2 id="fc-front-word" class="text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                  <h2 id="fc-front-word" class="text-4xl font-extrabold text-slate-900 tracking-tight leading-tight break-words">
                     les aînés / les anciens
                   </h2>
                   <div class="flex items-center justify-center gap-2.5" onclick="event.stopPropagation()">
@@ -743,8 +749,8 @@
       </div>
       <div class="space-y-0.5">
         <p class="text-slate-200 text-sm font-bold">À savoir</p>
-        <p>Les définitions, notes, traductions et exemples sont rédigés pour l'étude et peuvent contenir des erreurs.</p>
-        <p>Votre progression est enregistrée uniquement dans ce navigateur.</p>
+        <p>Contenu rédigé pour l'étude, erreurs possibles.</p>
+        <p>Progression enregistrée dans ce navigateur.</p>
       </div>
       <div class="space-y-0.5">
         <p class="text-slate-200 text-sm font-bold">Liens</p>

@@ -96,7 +96,7 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#0b1528] text-slate-900 m-0 p-0 selection:bg-amber-200 selection:text-slate-950">
+<body class="min-h-screen flex flex-col text-sm bg-[#0b1528] text-slate-900 m-0 p-0 selection:bg-amber-200 selection:text-slate-950">
 
   <!-- TOP HEADER -->
   <header class="bg-brandNavy text-white border-b border-slate-800 shadow-md sticky top-0 z-30 mt-0">
@@ -110,14 +110,14 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-base sm:text-lg lg:text-xl font-extrabold tracking-tight text-white truncate">
+            <h1 class="text-lg font-extrabold tracking-tight text-white truncate">
               Lexique Français · Édito
             </h1>
             <span id="header-count-badge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-amber-400 border border-slate-700">
               3153 mots
             </span>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 truncate">
+          <p class="text-xs text-slate-300 truncate">
             Cartes mémoire, quiz et table complète
           </p>
         </div>
@@ -128,22 +128,22 @@
         <button
           type="button"
           onclick="openWordModal()"
-          class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
+          class="px-3.5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-sm shadow-sm transition flex items-center gap-1.5 cursor-pointer"
         >
-          <span class="text-base leading-none">+</span>
+          <span class="text-sm leading-none">+</span>
           <span>Ajouter un mot</span>
         </button>
         <button
           type="button"
           onclick="openNewSectionModal()"
-          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-amber-300 border border-slate-700 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-amber-300 border border-slate-700 font-bold text-sm transition flex items-center gap-1.5 cursor-pointer"
         >
           <span>Nouvelle section</span>
         </button>
         <button
           type="button"
           onclick="openIoModal()"
-          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-slate-100 border border-slate-700 font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer"
+          class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-[0.99] text-slate-100 border border-slate-700 font-semibold text-sm transition flex items-center gap-1.5 cursor-pointer"
         >
           <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
@@ -167,7 +167,7 @@
               <select
                 id="level-select"
                 onchange="handleLevelChange(this.value)"
-                class="px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-xs sm:text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
               ></select>
             </div>
 
@@ -181,7 +181,7 @@
               <select
                 id="section-select"
                 onchange="handleSectionChange(this.value)"
-                class="px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-xs sm:text-sm font-semibold max-w-full sm:max-w-xs md:max-w-md focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+                class="px-4 py-2.5 rounded-xl bg-slate-900 text-white border border-slate-700 text-sm font-semibold max-w-full sm:max-w-xs md:max-w-md focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
               ></select>
             </div>
           </div>
@@ -212,7 +212,7 @@
             type="button"
             id="tab-flashcards"
             onclick="switchTab('flashcards')"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-brandNavy text-white shadow-xs"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-brandNavy text-white shadow-xs"
           >
             <span>Cartes mémoire</span>
           </button>
@@ -220,7 +220,7 @@
             type="button"
             id="tab-quiz"
             onclick="switchTab('quiz')"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100"
           >
             <span>Mode Quiz</span>
           </button>
@@ -228,7 +228,7 @@
             type="button"
             id="tab-table"
             onclick="switchTab('table')"
-            class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100"
+            class="px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100"
           >
             <span>Table Dataset</span>
           </button>
@@ -256,7 +256,7 @@
             <select
               id="fc-type-filter"
               onchange="handleFlashcardFilterChange()"
-              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
             >
               <option value="all">Tous les types</option>
             </select>
@@ -264,7 +264,7 @@
             <select
               id="fc-status-filter"
               onchange="handleFlashcardFilterChange()"
-              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
             >
               <option value="all">Toutes les cartes</option>
               <option value="review">À revoir uniquement</option>
@@ -273,13 +273,13 @@
           </div>
 
           <div class="flex items-center justify-between md:justify-end gap-3">
-            <span id="fc-counter" class="text-xs sm:text-sm font-extrabold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl">
+            <span id="fc-counter" class="text-xs font-extrabold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl">
               Carte 1 / 3153
             </span>
             <button
               type="button"
               onclick="shuffleFlashcards()"
-              class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition flex items-center gap-1.5 cursor-pointer"
             >
               <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -291,7 +291,7 @@
 
         <!-- Empty State when no cards match -->
         <div id="fc-empty-state" class="hidden bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-4 shadow-xs">
-          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 font-extrabold text-xl mx-auto flex items-center justify-center">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-700 font-extrabold text-2xl mx-auto flex items-center justify-center">
             ?
           </div>
           <h2 class="text-lg font-extrabold text-slate-900">Aucune carte dans cette sélection</h2>
@@ -362,14 +362,14 @@
 
                 <!-- Center French Word & Audio Button -->
                 <div class="my-auto py-6 text-center space-y-4">
-                  <h2 id="fc-front-word" class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-snug">
+                  <h2 id="fc-front-word" class="text-2xl font-extrabold text-slate-900 tracking-tight leading-snug">
                     les aînés / les anciens
                   </h2>
                   <div class="flex items-center justify-center gap-2.5" onclick="event.stopPropagation()">
                     <button
                       type="button"
                       onclick="speakCurrentWord()"
-                      class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition inline-flex items-center gap-2 shadow-xs cursor-pointer"
+                      class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition inline-flex items-center gap-2 shadow-xs cursor-pointer"
                     >
                       <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
@@ -396,7 +396,7 @@
                     <span id="fc-back-level" class="px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold shrink-0">
                       B1
                     </span>
-                    <h3 id="fc-back-word" class="text-base sm:text-lg font-extrabold text-amber-300 truncate">
+                    <h3 id="fc-back-word" class="text-lg font-extrabold text-amber-300 truncate">
                       les aînés / les anciens
                     </h3>
                   </div>
@@ -408,26 +408,26 @@
                 <!-- Back Structured Content -->
                 <div class="my-auto py-3 space-y-3.5 text-left overflow-y-auto max-h-[260px] pr-1">
                   <div>
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-400 block mb-0.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-400 block mb-0.5">
                       Explication courte
                     </span>
-                    <p id="fc-back-explanation" class="text-sm sm:text-base text-slate-100 font-medium leading-relaxed">
+                    <p id="fc-back-explanation" class="text-sm text-slate-100 font-medium leading-relaxed">
                       Les personnes âgées ou d'une génération précédente.
                     </p>
                   </div>
 
                   <div id="fc-back-note-box" class="bg-slate-800/80 border border-slate-700 rounded-xl p-3">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300 block mb-0.5">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 block mb-0.5">
                       Bon à savoir
                     </span>
-                    <p id="fc-back-note" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                    <p id="fc-back-note" class="text-sm text-slate-200 leading-relaxed">
                       L'aîné(e) désigne aussi le premier né d'une fratrie.
                     </p>
                   </div>
 
                   <div id="fc-back-examples-box" class="bg-slate-900/90 border border-slate-800 rounded-xl p-3 space-y-1.5">
                     <div class="flex items-center justify-between gap-2">
-                      <span class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300">
                         Phrases d'exemple
                       </span>
                       <button
@@ -441,16 +441,16 @@
                         <span>Écouter les phrases</span>
                       </button>
                     </div>
-                    <p id="fc-back-examples" class="text-xs sm:text-sm text-slate-200 italic leading-relaxed">
+                    <p id="fc-back-examples" class="text-sm text-slate-200 italic leading-relaxed">
                       Ce journal est destiné aux anciens...
                     </p>
                   </div>
 
                   <div class="pt-1 flex items-center justify-between gap-2 flex-wrap">
-                    <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-400">
                       Traduction en anglais :
                     </span>
-                    <span id="fc-back-english" class="text-sm sm:text-base font-extrabold text-emerald-300">
+                    <span id="fc-back-english" class="text-sm font-extrabold text-emerald-300">
                       elders / older people
                     </span>
                   </div>
@@ -469,7 +469,7 @@
             <button
               type="button"
               onclick="prevCard()"
-              class="px-4 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              class="px-4 py-3 rounded-2xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-800 font-bold text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>&larr; Précédent</span>
             </button>
@@ -477,7 +477,7 @@
             <button
               type="button"
               onclick="setCardMastery(false)"
-              class="px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              class="px-4 py-3 rounded-2xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-bold text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>À revoir</span>
             </button>
@@ -485,7 +485,7 @@
             <button
               type="button"
               onclick="setCardMastery(true)"
-              class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>&#10003; Maîtrisé</span>
             </button>
@@ -493,7 +493,7 @@
             <button
               type="button"
               onclick="nextCard()"
-              class="px-4 py-3 rounded-2xl bg-brandNavy hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
+              class="px-4 py-3 rounded-2xl bg-brandNavy hover:bg-slate-800 text-white font-bold text-sm shadow-xs transition flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <span>Suivant &rarr;</span>
             </button>
@@ -520,7 +520,7 @@
             <select
               id="quiz-mode-select"
               onchange="startNewQuiz()"
-              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
             >
               <option value="exp-to-word">Explication &rarr; Mot français</option>
               <option value="word-to-en">Mot français &rarr; Traduction anglaise</option>
@@ -529,13 +529,13 @@
           </div>
 
           <div class="flex items-center gap-3">
-            <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs sm:text-sm font-extrabold">
+            <span id="quiz-score-badge" class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
               Score : 0 / 0
             </span>
             <button
               type="button"
               onclick="startNewQuiz()"
-              class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+              class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer"
             >
               Nouveau quiz
             </button>
@@ -565,7 +565,7 @@
             <p id="quiz-prompt-subtitle" class="text-xs font-semibold text-slate-500">
               Quel mot ou expression correspond à cette explication ?
             </p>
-            <h2 id="quiz-question-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+            <h2 id="quiz-question-text" class="text-lg font-extrabold text-slate-900 leading-snug">
               Les personnes âgées ou d'une génération précédente.
             </h2>
           </div>
@@ -577,7 +577,7 @@
             <button
               type="button"
               onclick="nextQuizQuestion()"
-              class="px-5 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition shrink-0 cursor-pointer"
+              class="px-5 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white text-sm font-bold transition shrink-0 cursor-pointer"
             >
               Question suivante &rarr;
             </button>
@@ -591,7 +591,7 @@
           </div>
           <div class="space-y-1">
             <h2 class="text-2xl font-extrabold text-slate-900">Quiz terminé !</h2>
-            <p id="quiz-final-score" class="text-base font-bold text-slate-600">
+            <p id="quiz-final-score" class="text-sm font-bold text-slate-600">
               Vous avez obtenu 8 / 10 (80 %).
             </p>
           </div>
@@ -627,7 +627,7 @@
               id="table-search-input"
               oninput="renderTable()"
               placeholder="Rechercher un mot, une explication, un exemple, une traduction anglaise..."
-              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -638,7 +638,7 @@
             <select
               id="table-type-filter"
               onchange="renderTable()"
-              class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
             >
               <option value="all">Tous les types</option>
             </select>
@@ -646,7 +646,7 @@
             <select
               id="table-status-filter"
               onchange="renderTable()"
-              class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
+              class="px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400 cursor-pointer"
             >
               <option value="all">Tous les statuts</option>
               <option value="mastered">Maîtrisé</option>
@@ -678,29 +678,29 @@
               id="quick-word"
               required
               placeholder="Mot / Expression *"
-              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
             <input
               type="text"
               id="quick-type"
               placeholder="Type (ex. Nom féminin)"
-              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
             <input
               type="text"
               id="quick-explanation"
               placeholder="Explication courte"
-              class="lg:col-span-3 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+              class="lg:col-span-3 px-3 py-2 rounded-xl bg-white border border-amber-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
             <input
               type="text"
               id="quick-english"
               placeholder="Traduction anglaise"
-              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+              class="lg:col-span-2 px-3 py-2 rounded-xl bg-white border border-amber-200 text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
             />
             <button
               type="submit"
-              class="lg:col-span-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+              class="lg:col-span-2 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition cursor-pointer"
             >
               + Ajouter vite
             </button>
@@ -726,7 +726,7 @@
                   <th class="py-3.5 px-3 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody id="dataset-table-body" class="divide-y divide-slate-100 text-xs sm:text-sm"></tbody>
+              <tbody id="dataset-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
             </table>
           </div>
         </div>
@@ -738,22 +738,22 @@
   <footer class="mt-6 border-t border-slate-800 bg-[#080f1e] text-slate-400">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 grid gap-3 md:gap-6 md:grid-cols-3 text-xs leading-snug">
       <div class="space-y-0.5">
-        <p class="text-slate-200 font-bold text-sm">Lexique Français</p>
+        <p class="text-slate-200 text-sm font-bold">Lexique Français</p>
         <p>Vocabulaire des manuels Édito, niveaux A1 à C1. Cartes, quiz et tableau pour réviser mot par mot.</p>
       </div>
       <div class="space-y-0.5">
-        <p class="text-slate-200 font-bold">À savoir</p>
+        <p class="text-slate-200 text-sm font-bold">À savoir</p>
         <p>Les définitions, notes, traductions et exemples sont rédigés pour l'étude et peuvent contenir des erreurs.</p>
         <p>Votre progression est enregistrée uniquement dans ce navigateur.</p>
       </div>
       <div class="space-y-0.5">
-        <p class="text-slate-200 font-bold">Liens</p>
+        <p class="text-slate-200 text-sm font-bold">Liens</p>
         <p><a class="underline decoration-slate-600 hover:text-white hover:decoration-white" href="https://github.com/pagheli/lexique-francais/issues" target="_blank" rel="noopener noreferrer">Signaler une erreur</a></p>
         <p><a class="underline decoration-slate-600 hover:text-white hover:decoration-white" href="https://github.com/pagheli/lexique-francais" target="_blank" rel="noopener noreferrer">Code source sur GitHub</a></p>
       </div>
     </div>
     <div class="border-t border-slate-800">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-[11px] text-slate-500 flex flex-col sm:flex-row sm:justify-between gap-1">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 text-xs text-slate-500 flex flex-col sm:flex-row sm:justify-between gap-1">
         <p>Site indépendant, non affilié aux Éditions Didier. « Édito » est une marque de son éditeur.</p>
         <p>© 2026 Lexique Français</p>
       </div>
@@ -766,8 +766,8 @@
   <div id="word-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden my-auto">
       <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between">
-        <h2 id="word-modal-title" class="text-base sm:text-lg font-extrabold">Ajouter un mot au dataset</h2>
-        <button type="button" onclick="closeWordModal()" class="text-slate-400 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+        <h2 id="word-modal-title" class="text-lg font-extrabold">Ajouter un mot au dataset</h2>
+        <button type="button" onclick="closeWordModal()" class="text-slate-400 hover:text-white text-lg font-bold leading-none cursor-pointer">&times;</button>
       </div>
 
       <form onsubmit="saveWordModal(event)" class="p-6 space-y-4">
@@ -923,8 +923,8 @@
   <div id="new-section-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-xl w-full overflow-hidden my-auto">
       <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between">
-        <h2 class="text-base sm:text-lg font-extrabold">Nouvelle section &amp; ajout groupé</h2>
-        <button type="button" onclick="closeNewSectionModal()" class="text-slate-400 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+        <h2 class="text-lg font-extrabold">Nouvelle section &amp; ajout groupé</h2>
+        <button type="button" onclick="closeNewSectionModal()" class="text-slate-400 hover:text-white text-lg font-bold leading-none cursor-pointer">&times;</button>
       </div>
 
       <form onsubmit="submitNewSection(event)" class="p-6 space-y-4">
@@ -1001,8 +1001,8 @@
   <div id="io-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden my-auto">
       <div class="bg-brandNavy text-white px-6 py-4 flex items-center justify-between">
-        <h2 class="text-base sm:text-lg font-extrabold">Importer / Exporter le dataset</h2>
-        <button type="button" onclick="closeIoModal()" class="text-slate-400 hover:text-white text-xl font-bold leading-none cursor-pointer">&times;</button>
+        <h2 class="text-lg font-extrabold">Importer / Exporter le dataset</h2>
+        <button type="button" onclick="closeIoModal()" class="text-slate-400 hover:text-white text-lg font-bold leading-none cursor-pointer">&times;</button>
       </div>
 
       <div class="p-6 space-y-5">
@@ -1013,14 +1013,14 @@
             <button
               type="button"
               onclick="exportJSON()"
-              class="px-4 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+              class="px-4 py-2.5 rounded-xl bg-brandNavy hover:bg-slate-800 text-white text-sm font-bold transition cursor-pointer"
             >
               Télécharger JSON complet
             </button>
             <button
               type="button"
               onclick="exportCSV()"
-              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+              class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition cursor-pointer"
             >
               Télécharger CSV (Excel / Sheets)
             </button>
@@ -1063,13 +1063,13 @@
               <button
                 type="button"
                 onclick="closeIoModal()"
-                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition cursor-pointer"
+                class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer"
               >
                 Fermer
               </button>
               <button
                 type="submit"
-                class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm transition cursor-pointer"
+                class="px-5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm transition cursor-pointer"
               >
                 Importer dans le dataset
               </button>
@@ -1081,7 +1081,7 @@
   </div>
 
   <!-- TOAST NOTIFICATION BANNER -->
-  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-brandNavy text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs sm:text-sm font-bold flex items-center gap-2.5">
+  <div id="toast-banner" class="hidden fixed bottom-5 right-5 z-50 bg-brandNavy text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-sm font-bold flex items-center gap-2.5">
     <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
     <span id="toast-message">Action effectuée.</span>
   </div>
@@ -5032,11 +5032,11 @@
         const view = document.getElementById(`view-${t}`);
         if (t === tabName) {
           btn.className =
-            'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-brandNavy text-white shadow-xs';
+            'px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer bg-brandNavy text-white shadow-xs';
           view.classList.remove('hidden');
         } else {
           btn.className =
-            'px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100';
+            'px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 cursor-pointer text-slate-600 hover:bg-slate-100';
           view.classList.add('hidden');
         }
       });
@@ -5338,7 +5338,7 @@
             type="button"
             data-choice="${escapeAttr(choice)}"
             onclick="selectQuizAnswer(this)"
-            class="w-full text-left px-4 py-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-300 text-sm sm:text-base font-bold text-slate-800 transition flex items-center gap-3 cursor-pointer"
+            class="w-full text-left px-4 py-3.5 rounded-2xl bg-slate-50 hover:bg-amber-50 border-2 border-slate-200 hover:border-amber-300 text-sm font-bold text-slate-800 transition flex items-center gap-3 cursor-pointer"
           >
             <span class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-xs font-extrabold flex items-center justify-center shrink-0">
               ${String.fromCharCode(65 + idx)}
@@ -5365,13 +5365,13 @@
         const val = b.getAttribute('data-choice');
         if (val === q.correct) {
           b.className =
-            'w-full text-left px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-sm sm:text-base font-extrabold text-emerald-950 flex items-center gap-3';
+            'w-full text-left px-4 py-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-500 text-sm font-extrabold text-emerald-950 flex items-center gap-3';
         } else if (val === chosen && !isCorrect) {
           b.className =
-            'w-full text-left px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-500 text-sm sm:text-base font-bold text-rose-950 flex items-center gap-3';
+            'w-full text-left px-4 py-3.5 rounded-2xl bg-rose-50 border-2 border-rose-500 text-sm font-bold text-rose-950 flex items-center gap-3';
         } else {
           b.className =
-            'w-full text-left px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm sm:text-base font-medium text-slate-400 flex items-center gap-3';
+            'w-full text-left px-4 py-3.5 rounded-2xl bg-slate-50 border-2 border-slate-200 text-sm font-medium text-slate-400 flex items-center gap-3';
         }
       });
 
@@ -5505,8 +5505,8 @@
               </span>
             </td>
             <td class="py-3 px-3 text-slate-700 min-w-[200px]">${escapeHtml(item.explanation)}</td>
-            <td class="py-3 px-3 text-slate-600 text-xs min-w-[180px]">${escapeHtml(item.note || '—')}</td>
-            <td class="py-3 px-3 text-slate-600 italic text-xs min-w-[220px]">${escapeHtml(item.examples || '—')}</td>
+            <td class="py-3 px-3 text-slate-600 text-sm min-w-[180px]">${escapeHtml(item.note || '—')}</td>
+            <td class="py-3 px-3 text-slate-600 italic text-sm min-w-[220px]">${escapeHtml(item.examples || '—')}</td>
             <td class="py-3 px-3 font-bold text-emerald-700 min-w-[140px]">${escapeHtml(item.english)}</td>
             <td class="py-3 px-3 text-xs font-semibold text-slate-500 min-w-[150px]">${escapeHtml(item.section)}</td>
             <td class="py-3 px-3 whitespace-nowrap">
